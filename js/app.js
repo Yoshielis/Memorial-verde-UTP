@@ -55,18 +55,23 @@ const barProgress = document.getElementById('barProgress');
 init();
 
 async function init() {
-  let data, campus, imagery;
+  let data, campus, imagery, sentinel, landsat;
   try {
-    const [resData, resCampus, resImagery] = await Promise.all([
+    const json = (url) => fetch(url, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const [resData, resCampus] = await Promise.all([
       fetch('data/timeline.json', { cache: 'no-store' }),
-      fetch('data/campus.json', { cache: 'no-store' }),
-      fetch('assets/img/campus/manifest.json', { cache: 'no-store' }).catch(() => null)
+      fetch('data/campus.json', { cache: 'no-store' })
     ]);
     if (!resData.ok) throw new Error('HTTP ' + resData.status + ' · data/timeline.json');
     if (!resCampus.ok) throw new Error('HTTP ' + resCampus.status + ' · data/campus.json');
     data = await resData.json();
     campus = await resCampus.json();
-    imagery = resImagery && resImagery.ok ? await resImagery.json() : null;
+    [imagery, sentinel, landsat] = await Promise.all([
+      json('assets/img/campus/manifest.json'),
+      json('assets/img/campus/sentinel/manifest.json'),
+      json('assets/img/campus/landsat/manifest.json')
+    ]);
   } catch (err) {
     showLoadError(err);
     return;
@@ -74,6 +79,8 @@ async function init() {
 
   state.campus = campus;
   state.imagery = imagery;
+  state.sentinel = sentinel || {};
+  state.landsat = landsat || {};
 
   const xs = campus.polygon.map((p) => p[0]);
   const ys = campus.polygon.map((p) => p[1]);
@@ -258,7 +265,7 @@ function panelMarkup(rec, i) {
         <div class="section__head">
           <span class="idx">01</span>
           <h2>Dimensión</h2>
-          <p>Imagen satelital del campus y la superficie perdida en ${rec.year}, marcada en parches de 500 m² sobre las áreas verdes. Solo se muestra el área de la UTP.</p>
+          <p>Imagen satelital del campus en ${rec.year} y la superficie perdida ese año, marcada en parches de 500 m². La resolución cambia según el archivo: 1,2 m en las capturas recientes, 10 m en Sentinel-2 y 30 m en Landsat.</p>
         </div>
 
         <div class="map">
@@ -288,9 +295,9 @@ function panelMarkup(rec, i) {
               <span class="key__row"><i class="swatch swatch--ghost"></i> perímetro del campus</span>
             </div>
 
-            <p class="aside__note">Imagen satelital: archivo histórico de Esri (Maxar, Earthstar Geographics), la misma
-            familia que usa Google Earth. Cada año muestra su captura más cercana; el archivo empieza en 2014. Los
-            parches y la serie anual de pérdida son un modelo — ver Fuentes.</p>
+            <p class="aside__note">Imagen del año: Wayback de Esri (1,2 m), Sentinel-2 (10 m) o Landsat (30 m), según la
+            captura disponible; 1985–2013 es Landsat y se nota en la resolución. Los parches y la serie anual de pérdida
+            son un modelo — ver Fuentes.</p>
           </aside>
         </div>
       </section>
@@ -675,17 +682,49 @@ function lossBlocks(rec) {
   return layout;
 }
 
-/* Captura histórica aplicable a un año: la más reciente publicada hasta ese
-   año. El archivo Wayback de Esri empieza en 2014, así que los años anteriores
-   muestran la captura más antigua disponible. */
-function captureFor(year) {
-  const wb = state.imagery && state.imagery.wayback;
-  if (!wb) return null;
-  const years = Object.keys(wb).map(Number).sort((a, b) => a - b);
-  if (!years.length) return null;
-  let pick = years[0];
-  for (const y of years) if (y <= year) pick = y;
-  return Object.assign({ year: pick }, wb[pick]);
+/* Tres archivos por año, del más nítido al más antiguo: capturas Wayback de
+   Esri (1,2 m, 2014+), mosaicos Sentinel-2 (10 m, 2018+) y Landsat (30 m, 1985+).
+   Se usa la fuente con captura exacta de ese año; si no hay, la más cercana. */
+function sourceFor(year) {
+  const wb = (state.imagery && state.imagery.wayback) || {};
+  const s2 = state.sentinel || {};
+  const ls = state.landsat || {};
+  const all = [];
+
+  // El año que cuenta es el de la captura, no la clave del archivo: 2020 puede
+  // seguir mostrando la imagen tomada en 2019.
+  for (const y of Object.keys(wb)) {
+    all.push({ year: Number(String(wb[y].date).slice(0, 4)) || +y, kind: 'wayback', file: wb[y].folder, date: wb[y].date, mpp: 1.18 });
+  }
+  for (const y of Object.keys(s2)) all.push({ year: +y, kind: 'sentinel', file: `sentinel/${s2[y].file}`, date: String(y), mpp: s2[y].mpp || 10 });
+  for (const y of Object.keys(ls)) all.push({ year: +y, kind: 'landsat', file: `landsat/${ls[y].file}`, date: ls[y].date, mpp: 30 });
+
+  if (!all.length) return null;
+
+  const exact = all.find((s) => s.year === year);
+  if (exact) return Object.assign({}, exact, { exact: true });
+
+  // sin captura de ese año: la más cercana, prefiriendo la anterior
+  const nearest = all.reduce((best, s) => {
+    const d = Math.abs(s.year - year);
+    if (!best || d < best.d) return { s, d };
+    return best;
+  }, null);
+  return Object.assign({}, nearest.s, { exact: false });
+}
+
+function creditFor(src) {
+  if (!src) return 'Imagen satelital: Esri, Maxar, Earthstar Geographics';
+  if (src.kind === 'wayback') return 'Imagen satelital: Esri, Maxar · Wayback';
+  if (src.kind === 'sentinel') return 'Sentinel-2 cloudless by EOX · datos Copernicus';
+  return 'Landsat 5/7 · USGS · Planetary Computer';
+}
+
+function sourceLabel(src) {
+  if (!src) return 'IMAGEN ACTUAL';
+  if (src.kind === 'wayback') return `CAPTURA ${src.date}`;
+  if (src.kind === 'sentinel') return `SENTINEL-2 ${src.year} · 10 M/PX`;
+  return `LANDSAT · 30 M/PX · ${src.date}`;
 }
 
 /* Teselas satelitales en metros locales. El ráster se voltea para que el norte
@@ -700,8 +739,17 @@ function groundMarkup(rec) {
     return out + `<path d="${polyPath(site)}" fill="#1b2a21"/>`;
   }
 
-  const cap = captureFor(rec ? rec.year : 9999);
-  const prefix = cap ? cap.folder + '/' : '';
+  const src = sourceFor(rec ? rec.year : 9999);
+  const b = imagery.bounds;
+
+  if (src && src.kind !== 'wayback') {
+    // Sentinel-2 y Landsat ya vienen recortados exactamente a este encuadre.
+    const width = (b.maxX - b.minX).toFixed(1);
+    const height = (b.maxY - b.minY).toFixed(1);
+    return out + `<image href="assets/img/campus/${src.file}" x="${b.minX.toFixed(1)}" y="${(-b.maxY).toFixed(1)}" width="${width}" height="${height}" preserveAspectRatio="none" transform="scale(1,-1)"/>`;
+  }
+
+  const prefix = src ? src.file + '/' : '';
   for (const tile of imagery.tiles) {
     const span = imagery.tileSize * tile.mpp;
     out += `<image href="assets/img/campus/${prefix}${tile.file}" x="${tile.x.toFixed(1)}" y="${(-tile.y).toFixed(1)}" width="${span.toFixed(1)}" height="${span.toFixed(1)}" preserveAspectRatio="none" transform="scale(1,-1)"/>`;
@@ -746,16 +794,16 @@ function overlayMarkup(rec, view) {
     </g>`);
   }
 
-  const cap = captureFor(rec.year);
-  if (cap) {
-    const txt = cap.year > rec.year
-      ? `CAPTURA ${cap.date} · SIN IMAGEN DE ${rec.year}`
-      : `CAPTURA ${cap.date}`;
+  const src = sourceFor(rec.year);
+  if (src) {
+    const txt = src.exact
+      ? sourceLabel(src)
+      : `${sourceLabel(src)} · SIN IMAGEN DE ${rec.year}`;
     labels.push(`<text x="858" y="26" text-anchor="end" class="lbl lbl--mute halo">${txt}</text>`);
   }
 
   const bar = 100 * f.s;
-  const credit = `${(state.imagery && state.imagery.attribution) || 'Imagen satelital: Esri, Maxar, Earthstar Geographics'} · Wayback`;
+  const credit = creditFor(src);
   labels.push(`<g>
     <line x1="42" y1="552" x2="${(42 + bar).toFixed(1)}" y2="552" stroke="rgba(236,231,220,.6)"/>
     <line x1="42" y1="547" x2="42" y2="557" stroke="rgba(236,231,220,.6)"/>
@@ -849,13 +897,14 @@ function sourcesMarkup() {
           <article class="source">
             <span class="source__tag">Dato real</span>
             <h3>Imagen satelital por año</h3>
-            <p>Teselas z17 (256 px, 1,18 m por píxel) del archivo histórico <b>Wayback</b> de Esri, compuestas en el
-            navegador: hay capturas distintas de 2014, 2015, 2016, 2017, 2019 y 2023, y cada año muestra la más reciente
-            publicada hasta entonces. El archivo empieza en 2014, así que 1985–2013 muestran esa primera captura y así
-            se indica en el mapa. Google Earth no permite descargar ni su imagen ni su malla; Esri usa la misma familia
-            de proveedores (Maxar, Earthstar Geographics).</p>
+            <p>Cada capítulo muestra la imagen de su época, de la más nítida a la más antigua: <b>Wayback</b> de Esri
+            (1,2 m/píxel, capturas de 2014–2017, 2019 y 2023), <b>Sentinel-2</b> de Copernicus vía EOX
+            (10 m/píxel, mosaicos anuales 2018 y 2020–2022, 2024) y <b>Landsat 5/7</b> del USGS
+            (30 m/píxel, 1985–2013). 1993 y 1995 no tienen escena despejada: muestran la de 1992 y 1994 y el mapa lo
+            advierte. Google Earth no permite descargar ni su imagen ni su malla.</p>
             <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery Wayback</a>
-            <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery · Esri, Maxar, Earthstar Geographics</a>
+            <a href="https://tiles.maps.eox.at/" target="_blank" rel="noopener">Sentinel-2 cloudless · EOX / Copernicus</a>
+            <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener">Landsat Collection 2 · USGS / Planetary Computer</a>
           </article>
 
           <article class="source">

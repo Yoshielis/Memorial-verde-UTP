@@ -1,0 +1,51 @@
+{
+ "2018": {
+  "file": "2018.jpg",
+  "layer": "s2cloudless-2018_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2019": {
+  "file": "2019.jpg",
+  "layer": "s2cloudless-2019_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2020": {
+  "file": "2020.jpg",
+  "layer": "s2cloudless-2020_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2021": {
+  "file": "2021.jpg",
+  "layer": "s2cloudless-2021_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2022": {
+  "file": "2022.jpg",
+  "layer": "s2cloudless-2022_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2023": {
+  "file": "2023.jpg",
+  "layer": "s2cloudless-2023_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ },
+ "2024": {
+  "file": "2024.jpg",
+  "layer": "s2cloudless-2024_3857",
+  "mpp": 1.18,
+  "tiles": 35,
+  "missing": 0
+ }
+}
