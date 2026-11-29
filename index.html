@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Memoria verde — Pérdida de área verde del campus UTP (1985–2024)</title>
+  <meta name="description" content="Línea de tiempo interactiva de la pérdida de área verde del Campus Central Dr. Víctor Levi Sasso, Universidad Tecnológica de Panamá." />
+  <meta name="theme-color" content="#0a0f0c" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="bar">
+    <a class="brand" href="#portada" data-home>
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__text">
+        <strong>Memoria verde</strong>
+        <small>Campus Central UTP · Panamá</small>
+      </span>
+    </a>
+
+    <div class="bar__now">
+      <span class="bar__year" id="barYear">1985–2024</span>
+      <span class="bar__era" id="barEra">Portada · línea de tiempo</span>
+    </div>
+
+    <div class="bar__count" aria-hidden="true">
+      <span id="barCount">00</span><i>/</i><span>40</span>
+    </div>
+
+    <div class="bar__progress"><i id="barProgress"></i></div>
+  </header>
+
+  <main id="track" class="track" aria-label="Recorrido por años de la pérdida de área verde"></main>
+
+  <nav class="rail" aria-label="Navegación por años">
+    <button class="rail__nav" type="button" data-step="-1" aria-label="Año anterior">←</button>
+    <div class="rail__ticks" id="railTicks"></div>
+    <button class="rail__nav" type="button" data-step="1" aria-label="Año siguiente">→</button>
+  </nav>
+
+  <noscript>
+    <p class="noscript">Esta página necesita JavaScript para dibujar la línea de tiempo y el mapa interactivo.</p>
+  </noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

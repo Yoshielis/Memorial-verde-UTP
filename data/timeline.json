@@ -1,0 +1,700 @@
+{
+  "meta": {
+    "site": "Campus Central Dr. Víctor Levi Sasso · Universidad Tecnológica de Panamá",
+    "center": { "lat": 9.0236, "lon": -79.533 },
+    "studyRadiusM": 500,
+    "baselineYear": 1985,
+    "tileM2": 500,
+    "source": "MODELO ILUSTRATIVO — la geometría y la imagen son reales (OpenStreetMap, Esri); la serie anual de área verde y NDVI no está medida",
+    "disclaimer": "Cifras, especies y obras son ilustrativas y fueron construidas para el trabajo semestral. No constituyen un inventario oficial de la UTP."
+  },
+  "years": [
+    {
+      "year": 1985,
+      "areaM2": 542000,
+      "ndvi": 0.472,
+      "era": "I · Bosque fundacional",
+      "headline": "El campus dentro del bosque",
+      "note": "El campus ocupa apenas el centro del área de estudio: el resto es bosque secundario y potrero arbolado.",
+      "species": [
+        { "name": "Guayacán", "status": "reducido" },
+        { "name": "Ceiba", "status": "reducido" },
+        { "name": "Espavé", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1986,
+      "areaM2": 538800,
+      "ndvi": 0.471,
+      "era": "I · Bosque fundacional",
+      "headline": "La primera ampliación",
+      "note": "El Edificio 1 crece hacia el este y se abre el primer sendero perimetral del campus.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Mango", "status": "reubicado" },
+        { "name": "Guácimo", "status": "reducido" }
+      ],
+      "project": {
+        "osm": "Edificio #1",
+        "name": "Ampliación del Edificio 1",
+        "type": "Docencia",
+        "areaM2": 2800,
+        "floors": 4,
+        "x": -95,
+        "y": 25,
+        "w": 70,
+        "d": 52,
+        "note": "Cuatro niveles y un acceso nuevo hacia la avenida principal."
+      }
+    },
+    {
+      "year": 1987,
+      "areaM2": 535800,
+      "ndvi": 0.47,
+      "era": "I · Bosque fundacional",
+      "headline": "Senderos que parten el sotobosque",
+      "note": "Se pavimentan los senderos internos y se drena el borde noroeste para evitar inundaciones.",
+      "species": [
+        { "name": "Guácimo", "status": "reducido" },
+        { "name": "Jobo", "status": "perdido" },
+        { "name": "Roble de sabana", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1988,
+      "areaM2": 532300,
+      "ndvi": 0.469,
+      "era": "I · Bosque fundacional",
+      "headline": "El borde norte se aclara",
+      "note": "La tala selectiva abre el dosel para el tendido eléctrico que alimenta los primeros laboratorios.",
+      "species": [
+        { "name": "Ceiba", "status": "en riesgo" },
+        { "name": "Corotú", "status": "reducido" },
+        { "name": "Níspero", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1989,
+      "areaM2": 525500,
+      "ndvi": 0.466,
+      "era": "I · Bosque fundacional",
+      "headline": "La cancha deportiva",
+      "note": "Se desmonta una franja al norte para la cancha multiusos y su graderío.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Flamboyán", "status": "perdido" },
+        { "name": "Almendro de playa", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Cancha deportiva norte",
+        "type": "Deporte",
+        "areaM2": 8400,
+        "floors": 1,
+        "x": -5,
+        "y": 120,
+        "w": 118,
+        "d": 64,
+        "note": "Losa multiusos y graderío sobre el antiguo herbazal."
+      }
+    },
+    {
+      "year": 1990,
+      "areaM2": 521500,
+      "ndvi": 0.464,
+      "era": "I · Bosque fundacional",
+      "headline": "Cerramiento y primeros parqueos",
+      "note": "El perímetro se cierra con malla y aparece el primer estacionamiento informal sobre tierra.",
+      "species": [
+        { "name": "Guácimo", "status": "perdido" },
+        { "name": "Jobo", "status": "reducido" },
+        { "name": "Mango", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1991,
+      "areaM2": 518500,
+      "ndvi": 0.464,
+      "era": "I · Bosque fundacional",
+      "headline": "El campus se compacta",
+      "note": "Se reubican los talleres y se amplía la vialidad interna hacia el oeste.",
+      "species": [
+        { "name": "Roble de sabana", "status": "reducido" },
+        { "name": "Jacaranda", "status": "reducido" },
+        { "name": "Níspero", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1992,
+      "areaM2": 515000,
+      "ndvi": 0.461,
+      "era": "I · Bosque fundacional",
+      "headline": "El primer inventario de arbolado",
+      "note": "Se levanta el inventario que sirve de línea base a este relato y se marcan los ejemplares de mayor porte.",
+      "species": [
+        { "name": "Ceiba", "status": "reducido" },
+        { "name": "Espavé", "status": "reducido" },
+        { "name": "Corotú", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1993,
+      "areaM2": 505500,
+      "ndvi": 0.458,
+      "era": "II · Expansión académica",
+      "headline": "Edificio 2: el bloque de aulas",
+      "note": "Un bloque de cuatro niveles reemplaza un parche de bosque secundario al este del núcleo.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Mango", "status": "perdido" },
+        { "name": "Guácimo", "status": "reducido" },
+        { "name": "Jacaranda", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Edificio 2 — Aulas",
+        "type": "Docencia",
+        "areaM2": 4200,
+        "floors": 4,
+        "x": 95,
+        "y": 55,
+        "w": 76,
+        "d": 56,
+        "note": "Aulas, oficinas y una plaza de acceso."
+      }
+    },
+    {
+      "year": 1994,
+      "areaM2": 501000,
+      "ndvi": 0.455,
+      "era": "II · Expansión académica",
+      "headline": "Patios y circulaciones",
+      "note": "Los patios duros crecen alrededor del bloque nuevo y sellan el suelo del antiguo jardín.",
+      "species": [
+        { "name": "Roble de sabana", "status": "perdido" },
+        { "name": "Jobo", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1995,
+      "areaM2": 497000,
+      "ndvi": 0.457,
+      "era": "II · Expansión académica",
+      "headline": "El jardín central",
+      "note": "Se siembra un jardín ornamental con especies introducidas y riego permanente.",
+      "species": [
+        { "name": "Níspero", "status": "reducido" },
+        { "name": "Guácimo", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1996,
+      "areaM2": 489600,
+      "ndvi": 0.45,
+      "era": "II · Expansión académica",
+      "headline": "Laboratorio de Suelos",
+      "note": "La Facultad de Ingeniería Civil gana un laboratorio de dos niveles en el borde suroeste.",
+      "species": [
+        { "name": "Espavé", "status": "perdido" },
+        { "name": "Corotú", "status": "reducido" },
+        { "name": "Ceiba", "status": "en riesgo" }
+      ],
+      "project": {
+        "name": "Laboratorio de Suelos",
+        "type": "Laboratorio",
+        "areaM2": 1900,
+        "floors": 2,
+        "x": -125,
+        "y": -55,
+        "w": 52,
+        "d": 44,
+        "note": "Ensayos de suelos y mecánica de partículas."
+      }
+    },
+    {
+      "year": 1997,
+      "areaM2": 485100,
+      "ndvi": 0.449,
+      "era": "II · Expansión académica",
+      "headline": "Vialidad interna",
+      "note": "Se amplía la vía de servicio y desaparece un tramo arbolado que unía los dos extremos.",
+      "species": [
+        { "name": "Almendro de playa", "status": "perdido" },
+        { "name": "Jobo", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1998,
+      "areaM2": 480100,
+      "ndvi": 0.446,
+      "era": "II · Expansión académica",
+      "headline": "El borde este",
+      "note": "Se rellena y nivela el terreno para futuras plataformas académicas.",
+      "species": [
+        { "name": "Guácimo", "status": "perdido" },
+        { "name": "Níspero", "status": "perdido" },
+        { "name": "Jacaranda", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 1999,
+      "areaM2": 471200,
+      "ndvi": 0.445,
+      "era": "II · Expansión académica",
+      "headline": "Estacionamiento noreste",
+      "note": "Una losa de gran formato sustituye herbazal y arbolado disperso.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Roble de sabana", "status": "perdido" },
+        { "name": "Mango", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Estacionamiento noreste",
+        "type": "Vialidad",
+        "areaM2": 7000,
+        "floors": 1,
+        "x": 112,
+        "y": 112,
+        "w": 96,
+        "d": 66,
+        "note": "Sesenta puestos y circulación de vehículos pesados."
+      }
+    },
+    {
+      "year": 2000,
+      "areaM2": 466200,
+      "ndvi": 0.442,
+      "era": "III · Densificación",
+      "headline": "El cambio de siglo",
+      "note": "El campus supera los cuatro mil estudiantes y la huella construida acelera su ritmo.",
+      "species": [
+        { "name": "Jobo", "status": "reducido" },
+        { "name": "Guácimo", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2001,
+      "areaM2": 461700,
+      "ndvi": 0.44,
+      "era": "III · Densificación",
+      "headline": "Cerramiento del bloque académico",
+      "note": "Nuevos accesos peatonales y una plaza de llegada ordenan el flujo de estudiantes.",
+      "species": [
+        { "name": "Jacaranda", "status": "perdido" },
+        { "name": "Níspero", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2002,
+      "areaM2": 450500,
+      "ndvi": 0.437,
+      "era": "III · Densificación",
+      "headline": "Edificio 3: Ingeniería de Sistemas",
+      "note": "Cinco niveles de aulas y laboratorios se levantan sobre el flanco sur.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Ceiba", "status": "reducido" },
+        { "name": "Almendro de playa", "status": "perdido" },
+        { "name": "Guácimo", "status": "en riesgo" }
+      ],
+      "project": {
+        "osm": "Edificio #3",
+        "name": "Edificio 3 — Ingeniería de Sistemas",
+        "type": "Docencia",
+        "areaM2": 5200,
+        "floors": 5,
+        "x": 62,
+        "y": -58,
+        "w": 82,
+        "d": 62,
+        "note": "Aulas, laboratorios de cómputo y sala de servidores."
+      }
+    },
+    {
+      "year": 2003,
+      "areaM2": 445500,
+      "ndvi": 0.435,
+      "era": "III · Densificación",
+      "headline": "Plazas y parqueo",
+      "note": "Se impermeabiliza el entorno inmediato del edificio nuevo y se habilitan parqueos.",
+      "species": [
+        { "name": "Corotú", "status": "reducido" },
+        { "name": "Jobo", "status": "perdido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2004,
+      "areaM2": 440500,
+      "ndvi": 0.433,
+      "era": "III · Densificación",
+      "headline": "Senderos que desaparecen",
+      "note": "La red peatonal se simplifica y varios árboles de sombra se retiran sin reposición.",
+      "species": [
+        { "name": "Roble de sabana", "status": "reducido" },
+        { "name": "Jacaranda", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2005,
+      "areaM2": 433600,
+      "ndvi": 0.431,
+      "era": "III · Densificación",
+      "headline": "Laboratorio de Materiales",
+      "note": "Un bloque bajo y una losa de maniobras consumen el borde suroeste.",
+      "species": [
+        { "name": "Espavé", "status": "perdido" },
+        { "name": "Mango", "status": "reducido" },
+        { "name": "Níspero", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Laboratorio de Materiales",
+        "type": "Laboratorio",
+        "areaM2": 2400,
+        "floors": 2,
+        "x": -62,
+        "y": -96,
+        "w": 58,
+        "d": 48,
+        "note": "Ensayos de materiales y cámara de curado."
+      }
+    },
+    {
+      "year": 2006,
+      "areaM2": 428600,
+      "ndvi": 0.428,
+      "era": "III · Densificación",
+      "headline": "Mantenimiento intensivo",
+      "note": "Se poda severamente el arbolado remanente junto a las aulas para despejar luminarias.",
+      "species": [
+        { "name": "Ceiba", "status": "en riesgo" },
+        { "name": "Guácimo", "status": "perdido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2007,
+      "areaM2": 423600,
+      "ndvi": 0.426,
+      "era": "III · Densificación",
+      "headline": "La rotonda de acceso",
+      "note": "La rotonda reorganiza el tránsito y elimina el arbolado del acceso principal.",
+      "species": [
+        { "name": "Almendro de playa", "status": "reducido" },
+        { "name": "Jobo", "status": "perdido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2008,
+      "areaM2": 415000,
+      "ndvi": 0.423,
+      "era": "III · Densificación",
+      "headline": "Biblioteca Central",
+      "note": "La ampliación de la biblioteca gana un tercer nivel y una plaza dura de lectura exterior.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Jacaranda", "status": "perdido" },
+        { "name": "Roble de sabana", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Biblioteca Central — ampliación",
+        "type": "Biblioteca",
+        "areaM2": 4600,
+        "floors": 3,
+        "x": -12,
+        "y": -8,
+        "w": 86,
+        "d": 66,
+        "note": "Tercer nivel, depósito y plaza de lectura exterior."
+      }
+    },
+    {
+      "year": 2009,
+      "areaM2": 410000,
+      "ndvi": 0.422,
+      "era": "III · Densificación",
+      "headline": "La última ceiba del patio",
+      "note": "Se documenta la tala de la ceiba central por riesgo estructural y se pierde el árbol de referencia del campus.",
+      "species": [
+        { "name": "Ceiba", "status": "perdido" },
+        { "name": "Corotú", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2010,
+      "areaM2": 405000,
+      "ndvi": 0.42,
+      "era": "IV · Campus tecnológico",
+      "headline": "Campus compacto",
+      "note": "El plan maestro prioriza la densidad sobre la expansión lateral y libera suelo para equipamiento.",
+      "species": [
+        { "name": "Níspero", "status": "reducido" },
+        { "name": "Guácimo", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2011,
+      "areaM2": 394200,
+      "ndvi": 0.416,
+      "era": "IV · Campus tecnológico",
+      "headline": "Centro de Innovación Tecnológica",
+      "note": "Seis niveles y un estacionamiento subterráneo ocupan el borde este del campus.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Mango", "status": "perdido" },
+        { "name": "Espavé", "status": "en riesgo" }
+      ],
+      "project": {
+        "name": "Centro de Innovación Tecnológica",
+        "type": "Investigación",
+        "areaM2": 5800,
+        "floors": 6,
+        "x": 132,
+        "y": -8,
+        "w": 66,
+        "d": 56,
+        "note": "Laboratorios, incubadora de empresas y auditorio."
+      }
+    },
+    {
+      "year": 2012,
+      "areaM2": 389200,
+      "ndvi": 0.414,
+      "era": "IV · Campus tecnológico",
+      "headline": "Paisajismo de bajo mantenimiento",
+      "note": "Se sustituye césped por grava y especies ornamentales para reducir el riego.",
+      "species": [
+        { "name": "Jobo", "status": "reducido" },
+        { "name": "Jacaranda", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2013,
+      "areaM2": 384200,
+      "ndvi": 0.412,
+      "era": "IV · Campus tecnológico",
+      "headline": "El arbolado envejece",
+      "note": "Sin reforestación, el dosel remanente pierde densidad y aparecen claros en la cobertura.",
+      "species": [
+        { "name": "Roble de sabana", "status": "en riesgo" },
+        { "name": "Almendro de playa", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2014,
+      "areaM2": 375000,
+      "ndvi": 0.409,
+      "era": "IV · Campus tecnológico",
+      "headline": "Edificio de Postgrado",
+      "note": "Cinco niveles se construyen sobre el antiguo jardín de ingreso.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Níspero", "status": "perdido" },
+        { "name": "Corotú", "status": "en riesgo" }
+      ],
+      "project": {
+        "name": "Edificio de Postgrado",
+        "type": "Docencia",
+        "areaM2": 4100,
+        "floors": 5,
+        "x": -16,
+        "y": 62,
+        "w": 66,
+        "d": 52,
+        "note": "Aulas de maestría, sala de profesores y terraza."
+      }
+    },
+    {
+      "year": 2015,
+      "areaM2": 370000,
+      "ndvi": 0.406,
+      "era": "IV · Campus tecnológico",
+      "headline": "La sequía de El Niño",
+      "note": "Un año seco reduce el NDVI sin que cambie la huella construida: la vegetación se estresa antes de desaparecer.",
+      "species": [
+        { "name": "Ceiba", "status": "reducido" },
+        { "name": "Guácimo", "status": "reducido" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2016,
+      "areaM2": 365000,
+      "ndvi": 0.404,
+      "era": "IV · Campus tecnológico",
+      "headline": "Riego y jardineras",
+      "note": "Se instala riego en las jardineras y se retira arbolado seco por seguridad.",
+      "species": [
+        { "name": "Jacaranda", "status": "reducido" },
+        { "name": "Jobo", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2017,
+      "areaM2": 357200,
+      "ndvi": 0.402,
+      "era": "IV · Campus tecnológico",
+      "headline": "Estacionamiento sur",
+      "note": "Una plataforma de gran formato y una vía de servicio cierran el borde sur del campus.",
+      "species": [
+        { "name": "Almendro de playa", "status": "perdido" },
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Mango", "status": "reducido" }
+      ],
+      "project": {
+        "name": "Estacionamiento sur y vialidad",
+        "type": "Vialidad",
+        "areaM2": 9000,
+        "floors": 1,
+        "x": 20,
+        "y": -124,
+        "w": 124,
+        "d": 56,
+        "note": "Plataforma de estacionamiento y vía de servicio."
+      }
+    },
+    {
+      "year": 2018,
+      "areaM2": 352200,
+      "ndvi": 0.399,
+      "era": "V · Última frontera verde",
+      "headline": "Islas de calor",
+      "note": "El suelo impermeable eleva la temperatura superficial y el arbolado restante queda aislado en parches.",
+      "species": [
+        { "name": "Roble de sabana", "status": "perdido" },
+        { "name": "Níspero", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2019,
+      "areaM2": 343800,
+      "ndvi": 0.397,
+      "era": "V · Última frontera verde",
+      "headline": "Complejo de Laboratorios 2",
+      "note": "Cuatro niveles y una subestación eléctrica ocupan el flanco oeste.",
+      "species": [
+        { "name": "Espavé", "status": "perdido" },
+        { "name": "Corotú", "status": "perdido" },
+        { "name": "Guácimo", "status": "en riesgo" }
+      ],
+      "project": {
+        "name": "Complejo de Laboratorios 2",
+        "type": "Laboratorio",
+        "areaM2": 3900,
+        "floors": 4,
+        "x": -128,
+        "y": 18,
+        "w": 58,
+        "d": 52,
+        "note": "Laboratorios húmedos, subestación y cuarto técnico."
+      }
+    },
+    {
+      "year": 2020,
+      "areaM2": 338800,
+      "ndvi": 0.395,
+      "era": "V · Última frontera verde",
+      "headline": "El campus vacío",
+      "note": "La pandemia detiene la obra, pero el mantenimiento y la tala selectiva no se detienen.",
+      "species": [
+        { "name": "Ceiba", "status": "reducido" },
+        { "name": "Jacaranda", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2021,
+      "areaM2": 328300,
+      "ndvi": 0.391,
+      "era": "V · Última frontera verde",
+      "headline": "Edificio 4 y auditorio",
+      "note": "El bloque más grande del período: seis niveles y un auditorio sobre el último parche arbolado del sureste.",
+      "species": [
+        { "name": "Guayacán", "status": "perdido" },
+        { "name": "Mango", "status": "perdido" },
+        { "name": "Almendro de playa", "status": "reducido" },
+        { "name": "Jobo", "status": "perdido" }
+      ],
+      "project": {
+        "name": "Edificio 4 — Aulas y auditorio",
+        "type": "Docencia",
+        "areaM2": 7600,
+        "floors": 6,
+        "x": 104,
+        "y": -96,
+        "w": 82,
+        "d": 64,
+        "note": "Aulas, auditorio y plazoleta."
+      }
+    },
+    {
+      "year": 2022,
+      "areaM2": 323300,
+      "ndvi": 0.389,
+      "era": "V · Última frontera verde",
+      "headline": "Reordenamiento vial",
+      "note": "Se amplían los carriles internos y se eliminan islas verdes que separaban los accesos.",
+      "species": [
+        { "name": "Níspero", "status": "perdido" },
+        { "name": "Guácimo", "status": "en riesgo" }
+      ],
+      "project": null
+    },
+    {
+      "year": 2023,
+      "areaM2": 313700,
+      "ndvi": 0.386,
+      "era": "V · Última frontera verde",
+      "headline": "Plataforma deportiva",
+      "note": "Una losa deportiva y sesenta puestos de estacionamiento ocupan el borde noreste.",
+      "species": [
+        { "name": "Roble de sabana", "status": "perdido" },
+        { "name": "Jacaranda", "status": "perdido" },
+        { "name": "Corotú", "status": "en riesgo" }
+      ],
+      "project": {
+        "name": "Plataforma deportiva y estacionamientos",
+        "type": "Deporte",
+        "areaM2": 8200,
+        "floors": 1,
+        "x": 148,
+        "y": 78,
+        "w": 74,
+        "d": 74,
+        "note": "Losa deportiva y estacionamiento perimetral."
+      }
+    },
+    {
+      "year": 2024,
+      "areaM2": 308700,
+      "ndvi": 0.383,
+      "era": "V · Última frontera verde",
+      "headline": "Lo que queda",
+      "note": "Quedan 30,9 ha de cobertura verde: el 57 % del área de 1985. El mapa ya no muestra un bosque continuo sino parches.",
+      "species": [
+        { "name": "Ceiba", "status": "en riesgo" },
+        { "name": "Espavé", "status": "en riesgo" },
+        { "name": "Guayacán", "status": "en riesgo" }
+      ],
+      "project": null
+    }
+  ]
+}

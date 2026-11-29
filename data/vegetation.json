@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "site": "Campus Central Dr. Victor Levi Sasso — Universidad Tecnologica de Panama",
+    "center": {
+      "lat": 9.0236,
+      "lon": -79.533
+    },
+    "studyRadiusM": 500,
+    "baselineYear": 1985,
+    "ndviThreshold": 0.3,
+    "source": "DATOS DE EJEMPLO SINTETICOS — reemplazar con la salida de Google Earth Engine (ver README.md)"
+  },
+  "years": [
+    {
+      "year": 1985,
+      "areaHa": 54.2,
+      "ndviMean": 0.472
+    },
+    {
+      "year": 1986,
+      "areaHa": 53.6,
+      "ndviMean": 0.475
+    },
+    {
+      "year": 1987,
+      "areaHa": 53,
+      "ndviMean": 0.459
+    },
+    {
+      "year": 1988,
+      "areaHa": 52.4,
+      "ndviMean": 0.459
+    },
+    {
+      "year": 1989,
+      "areaHa": 51.8,
+      "ndviMean": 0.469
+    },
+    {
+      "year": 1990,
+      "areaHa": 51.3,
+      "ndviMean": 0.454
+    },
+    {
+      "year": 1991,
+      "areaHa": 50.6,
+      "ndviMean": 0.462
+    },
+    {
+      "year": 1992,
+      "areaHa": 50.1,
+      "ndviMean": 0.449
+    },
+    {
+      "year": 1993,
+      "areaHa": 49.5,
+      "ndviMean": 0.456
+    },
+    {
+      "year": 1994,
+      "areaHa": 48.9,
+      "ndviMean": 0.44
+    },
+    {
+      "year": 1995,
+      "areaHa": 48.3,
+      "ndviMean": 0.455
+    },
+    {
+      "year": 1996,
+      "areaHa": 47.9,
+      "ndviMean": 0.448
+    },
+    {
+      "year": 1997,
+      "areaHa": 47.4,
+      "ndviMean": 0.439
+    },
+    {
+      "year": 1998,
+      "areaHa": 46.9,
+      "ndviMean": 0.435
+    },
+    {
+      "year": 1999,
+      "areaHa": 46.3,
+      "ndviMean": 0.44
+    },
+    {
+      "year": 2000,
+      "areaHa": 45.8,
+      "ndviMean": 0.43
+    },
+    {
+      "year": 2001,
+      "areaHa": 45.2,
+      "ndviMean": 0.435
+    },
+    {
+      "year": 2002,
+      "areaHa": 44.5,
+      "ndviMean": 0.429
+    },
+    {
+      "year": 2003,
+      "areaHa": 44,
+      "ndviMean": 0.421
+    },
+    {
+      "year": 2004,
+      "areaHa": 43.5,
+      "ndviMean": 0.429
+    },
+    {
+      "year": 2005,
+      "areaHa": 42.9,
+      "ndviMean": 0.421
+    },
+    {
+      "year": 2006,
+      "areaHa": 42.3,
+      "ndviMean": 0.418
+    },
+    {
+      "year": 2007,
+      "areaHa": 41.8,
+      "ndviMean": 0.426
+    },
+    {
+      "year": 2008,
+      "areaHa": 41.1,
+      "ndviMean": 0.42
+    },
+    {
+      "year": 2009,
+      "areaHa": 40.6,
+      "ndviMean": 0.413
+    },
+    {
+      "year": 2010,
+      "areaHa": 40.1,
+      "ndviMean": 0.406
+    },
+    {
+      "year": 2011,
+      "areaHa": 39.5,
+      "ndviMean": 0.416
+    },
+    {
+      "year": 2012,
+      "areaHa": 38.8,
+      "ndviMean": 0.419
+    },
+    {
+      "year": 2013,
+      "areaHa": 38.4,
+      "ndviMean": 0.417
+    },
+    {
+      "year": 2014,
+      "areaHa": 37.8,
+      "ndviMean": 0.415
+    },
+    {
+      "year": 2015,
+      "areaHa": 37.3,
+      "ndviMean": 0.396
+    },
+    {
+      "year": 2016,
+      "areaHa": 36.9,
+      "ndviMean": 0.399
+    },
+    {
+      "year": 2017,
+      "areaHa": 36.3,
+      "ndviMean": 0.402
+    },
+    {
+      "year": 2018,
+      "areaHa": 35.6,
+      "ndviMean": 0.389
+    },
+    {
+      "year": 2019,
+      "areaHa": 35,
+      "ndviMean": 0.404
+    },
+    {
+      "year": 2020,
+      "areaHa": 34.5,
+      "ndviMean": 0.397
+    },
+    {
+      "year": 2021,
+      "areaHa": 34,
+      "ndviMean": 0.391
+    },
+    {
+      "year": 2022,
+      "areaHa": 33.3,
+      "ndviMean": 0.381
+    },
+    {
+      "year": 2023,
+      "areaHa": 32.6,
+      "ndviMean": 0.388
+    },
+    {
+      "year": 2024,
+      "areaHa": 31.9,
+      "ndviMean": 0.383
+    }
+  ]
+}

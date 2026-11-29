@@ -1,0 +1,14 @@
+# Dependencias y artefactos locales
+node_modules/
+__pycache__/
+*.pyc
+
+# Caché de trabajo del proyecto (respuestas crudas de OSM, borradores)
+.tmp/
+.freebuff/
+.cloud-attachments/
+
+# Sistema
+Thumbs.db
+.DS_Store
+desktop.ini
