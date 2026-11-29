@@ -3,324 +3,322 @@
   "file": "1986.jpg",
   "scene": "LT05_L2SP_012054_19860201_02_T1",
   "date": "1986-02-01",
-  "cloud": 18.0,
+  "sensor": "Landsat 5",
+  "cloud": 18,
+  "clear": 0.919,
+  "scenes": 3,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.997,
-  "mpp": 30
- },
- "1985": {
-  "file": "1985.jpg",
-  "scene": "LT05_L2SP_012054_19850505_02_T1",
-  "date": "1985-05-05",
-  "cloud": 43.0,
-  "nativePx": [
-   62,
-   42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1987": {
   "file": "1987.jpg",
   "scene": "LT05_L2SP_012054_19870103_02_T1",
   "date": "1987-01-03",
-  "cloud": 12.0,
+  "sensor": "Landsat 5",
+  "cloud": 12,
+  "clear": 0.697,
+  "scenes": 3,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1988": {
   "file": "1988.jpg",
-  "scene": "LT04_L2SP_012054_19880403_02_T1",
-  "date": "1988-04-03",
-  "cloud": 38.0,
+  "scene": "LT04_L2SP_012054_19881215_02_T1",
+  "date": "1988-12-15",
+  "sensor": "Landsat 4",
+  "cloud": 27,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
- },
- "1989": {
-  "file": "1989.jpg",
-  "scene": "LT04_L2SP_012054_19891218_02_T1",
-  "date": "1989-12-18",
-  "cloud": 16.0,
-  "nativePx": [
-   62,
-   42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1990": {
   "file": "1990.jpg",
-  "scene": "LT05_L2SP_012054_19900111_02_T1",
-  "date": "1990-01-11",
-  "cloud": 19.0,
+  "scene": "LT04_L2SP_012054_19900220_02_T1",
+  "date": "1990-02-20",
+  "sensor": "Landsat 4",
+  "cloud": 12,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.999,
-  "mpp": 30
+  ]
  },
  "1991": {
   "file": "1991.jpg",
-  "scene": "LT05_L2SP_012054_19910420_02_T1",
-  "date": "1991-04-20",
-  "cloud": 17.0,
+  "scene": "LT05_L2SP_012054_19910607_02_T1",
+  "date": "1991-06-07",
+  "sensor": "Landsat 5",
+  "cloud": 24,
+  "clear": 0.987,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.946,
-  "mpp": 30
+  ]
  },
  "1992": {
   "file": "1992.jpg",
   "scene": "LT04_L2SP_012054_19920125_02_T1",
   "date": "1992-01-25",
-  "cloud": 27.0,
+  "sensor": "Landsat 4",
+  "cloud": 27,
+  "clear": 0.869,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
- },
- "1994": {
-  "file": "1994.jpg",
-  "scene": "LT05_L2SP_012054_19940514_02_T1",
-  "date": "1994-05-14",
-  "cloud": 59.0,
-  "nativePx": [
-   62,
-   42
-  ],
-  "clear": 0.997,
-  "mpp": 30
+  ]
  },
  "1996": {
   "file": "1996.jpg",
   "scene": "LT05_L2SP_012054_19961111_02_T1",
   "date": "1996-11-11",
-  "cloud": 30.0,
+  "sensor": "Landsat 5",
+  "cloud": 30,
+  "clear": 0.963,
+  "scenes": 2,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1997": {
   "file": "1997.jpg",
   "scene": "LT05_L2SP_012054_19970303_02_T1",
   "date": "1997-03-03",
-  "cloud": 21.0,
+  "sensor": "Landsat 5",
+  "cloud": 21,
+  "clear": 0.975,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1998": {
   "file": "1998.jpg",
   "scene": "LT05_L2SP_012054_19980322_02_T1",
   "date": "1998-03-22",
-  "cloud": 8.0,
+  "sensor": "Landsat 5",
+  "cloud": 8,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "1999": {
   "file": "1999.jpg",
   "scene": "LT05_L2SP_012054_19990205_02_T1",
   "date": "1999-02-05",
-  "cloud": 13.0,
+  "sensor": "Landsat 5",
+  "cloud": 13,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "2000": {
   "file": "2000.jpg",
   "scene": "LT05_L2SP_012054_20000327_02_T1",
   "date": "2000-03-27",
-  "cloud": 4.0,
+  "sensor": "Landsat 5",
+  "cloud": 4,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.996,
-  "mpp": 30
+  ]
  },
  "2001": {
   "file": "2001.jpg",
-  "scene": "LT05_L2SP_012054_20010210_02_T1",
-  "date": "2001-02-10",
-  "cloud": 27.0,
+  "scene": "LT05_L2SP_012054_20010109_02_T1",
+  "date": "2001-01-09",
+  "sensor": "Landsat 5",
+  "cloud": 27,
+  "clear": 0.846,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "2002": {
   "file": "2002.jpg",
-  "scene": "LE07_L2SP_012054_20020528_02_T1",
-  "date": "2002-05-28",
-  "cloud": 14.0,
+  "scene": "LE07_L2SP_012054_20021120_02_T1",
+  "date": "2002-11-20",
+  "sensor": "Landsat 7",
+  "cloud": 15,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "2003": {
   "file": "2003.jpg",
-  "scene": "LE07_L2SP_012054_20030312_02_T1",
-  "date": "2003-03-12",
-  "cloud": 25.0,
+  "scene": "LE07_L2SP_012054_20030123_02_T1",
+  "date": "2003-01-23",
+  "sensor": "Landsat 7",
+  "cloud": 30,
+  "clear": 0.941,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.923,
-  "mpp": 30
+  ]
  },
  "2004": {
   "file": "2004.jpg",
   "scene": "LE07_L2SP_012054_20040211_02_T1",
   "date": "2004-02-11",
-  "cloud": 11.0,
+  "sensor": "Landsat 7",
+  "cloud": 11,
+  "clear": 0.824,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.82,
-  "mpp": 30
+  ]
  },
  "2005": {
   "file": "2005.jpg",
-  "scene": "LE07_L2SP_012054_20051128_02_T1",
-  "date": "2005-11-28",
-  "cloud": 17.0,
+  "scene": "LE07_L2SP_012054_20051230_02_T1",
+  "date": "2005-12-30",
+  "sensor": "Landsat 7",
+  "cloud": 8,
+  "clear": 0.585,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.818,
-  "mpp": 30
+  ]
  },
  "2006": {
   "file": "2006.jpg",
-  "scene": "LE07_L2SP_012054_20060320_02_T1",
-  "date": "2006-03-20",
-  "cloud": 35.0,
+  "scene": "LE07_L2SP_012054_20060216_02_T1",
+  "date": "2006-02-16",
+  "sensor": "Landsat 7",
+  "cloud": 12,
+  "clear": 0.89,
+  "scenes": 2,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.819,
-  "mpp": 30
+  ]
  },
  "2007": {
   "file": "2007.jpg",
-  "scene": "LE07_L2SP_012054_20071204_02_T1",
-  "date": "2007-12-04",
-  "cloud": 27.0,
+  "scene": "LE07_L2SP_012054_20070307_02_T1",
+  "date": "2007-03-07",
+  "sensor": "Landsat 7",
+  "cloud": 29,
+  "clear": 0.675,
+  "scenes": 2,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.801,
-  "mpp": 30
+  ]
  },
  "2008": {
   "file": "2008.jpg",
   "scene": "LE07_L2SP_012054_20080426_02_T1",
   "date": "2008-04-26",
-  "cloud": 6.0,
+  "sensor": "Landsat 7",
+  "cloud": 6,
+  "clear": 0.901,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.824,
-  "mpp": 30
+  ]
  },
  "2009": {
   "file": "2009.jpg",
-  "scene": "LT05_L2SP_012054_20091201_02_T1",
-  "date": "2009-12-01",
-  "cloud": 19.0,
+  "scene": "LT05_L2SP_012054_20091217_02_T1",
+  "date": "2009-12-17",
+  "sensor": "Landsat 5",
+  "cloud": 15,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  },
  "2010": {
   "file": "2010.jpg",
   "scene": "LT05_L2SP_012054_20100219_02_T1",
   "date": "2010-02-19",
-  "cloud": 26.0,
+  "sensor": "Landsat 5",
+  "cloud": 26,
+  "clear": 1,
+  "scenes": 1,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
- },
- "2011": {
-  "file": "2011.jpg",
-  "scene": "LE07_L2SP_012054_20110113_02_T1",
-  "date": "2011-01-13",
-  "cloud": 33.0,
-  "nativePx": [
-   62,
-   42
-  ],
-  "clear": 0.75,
-  "mpp": 30
+  ]
  },
  "2012": {
   "file": "2012.jpg",
   "scene": "LE07_L2SP_012054_20120217_02_T1",
   "date": "2012-02-17",
-  "cloud": 11.0,
+  "sensor": "Landsat 7",
+  "cloud": 11,
+  "clear": 0.928,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 0.778,
-  "mpp": 30
+  ]
  },
  "2013": {
   "file": "2013.jpg",
   "scene": "LC08_L2SP_012054_20131228_02_T1",
   "date": "2013-12-28",
+  "sensor": "Landsat 8",
   "cloud": 22.78,
+  "clear": 0.968,
+  "scenes": 4,
+  "mpp": 30,
   "nativePx": [
    62,
    42
-  ],
-  "clear": 1.0,
-  "mpp": 30
+  ]
  }
 }

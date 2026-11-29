@@ -41,7 +41,11 @@ python tools/fetch-landsat.py    # recortes Landsat → assets/img/campus/landsa
 
 Los dos scripts de Python necesitan `pillow` y `rasterio` (`pip install --user pillow rasterio`).
 `fetch-landsat.py` elige la escena con más píxeles despejados dentro del propio
-recorte (no el dato global de nubes) y evita las franjas de Landsat 7.
+recorte (no el dato global de nubes) y, cuando ningún año tiene una escena
+limpia, arma la mediana de varias escenas del mismo año usando la banda de
+calidad: así se rellenan las franjas sin datos de Landsat 7 y desaparecen las
+nubes. Los años que quedan sin imagen propia (1985, 1989, 1993, 1995, 2011) usan
+la más cercana y el mapa lo indica en pantalla.
 
 `fetch-wayback.js` descarga, para cada año con captura publicada, el mismo
 encuadre que la imagen actual y anota en el manifiesto qué carpeta corresponde a

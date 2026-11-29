@@ -697,7 +697,7 @@ function sourceFor(year) {
     all.push({ year: Number(String(wb[y].date).slice(0, 4)) || +y, kind: 'wayback', file: wb[y].folder, date: wb[y].date, mpp: 1.18 });
   }
   for (const y of Object.keys(s2)) all.push({ year: +y, kind: 'sentinel', file: `sentinel/${s2[y].file}`, date: String(y), mpp: s2[y].mpp || 10 });
-  for (const y of Object.keys(ls)) all.push({ year: +y, kind: 'landsat', file: `landsat/${ls[y].file}`, date: ls[y].date, mpp: 30 });
+  for (const y of Object.keys(ls)) all.push({ year: +y, kind: 'landsat', file: `landsat/${ls[y].file}`, date: ls[y].date, mpp: ls[y].mpp || 30 });
 
   if (!all.length) return null;
 
@@ -724,7 +724,7 @@ function sourceLabel(src) {
   if (!src) return 'IMAGEN ACTUAL';
   if (src.kind === 'wayback') return `CAPTURA ${src.date}`;
   if (src.kind === 'sentinel') return `SENTINEL-2 ${src.year} · 10 M/PX`;
-  return `LANDSAT · 30 M/PX · ${src.date}`;
+  return `LANDSAT · ${src.mpp} M/PX · ${src.date}`;
 }
 
 /* Teselas satelitales en metros locales. El ráster se voltea para que el norte
