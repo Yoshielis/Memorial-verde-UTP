@@ -19,8 +19,7 @@ Abrir <http://localhost:8000>. No requiere claves de API.
 | --- | --- | --- |
 | Polígono del campus (67,72 ha), 25 huellas de edificios, alturas | OpenStreetMap, way [570814678](https://www.openstreetmap.org/way/570814678) (ODbL) | **real**, extraído 2026-11-29 |
 | Imagen satelital de base (z17, 35 teselas) | Esri World Imagery — Esri, Maxar, Earthstar Geographics | **real** |
-| Capturas históricas 2014, 2015, 2016, 2017, 2019, 2023 (1,2 m) | Esri World Imagery [Wayback](https://livingatlas.arcgis.com/wayback/) | **real** |
-| Mosaicos anuales 2018 y 2020–2022, 2024 (10 m) | [Sentinel-2 cloudless](https://tiles.maps.eox.at/) · Copernicus / EOX | **real** |
+| Capturas históricas 2014–2017, 2019 y 2023 (1,2 m) | Esri World Imagery [Wayback](https://livingatlas.arcgis.com/wayback/) | **real** |
 | Recortes 1985–2013 (30 m) | [Landsat 5/7 Collection 2 L2](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) · USGS / Planetary Computer | **real** |
 | Superficie del campus (60 ha asignadas en 1986) | UTP, [Introducción](https://utp.ac.pa/introduccion-la-universidad-tecnologica-de-panama) | **oficial** |
 | Arbolado (57 especies → 72; 3.803 plantones) | El Tecnológico n.º 6 (2010), Ing. Teodoro Núñez | **oficial** |
@@ -35,7 +34,6 @@ La página muestra esta distinción en cada capítulo y en el anexo **Fuentes**
 node tools/build-campus.js       # OSM → data/campus.json (metros locales)
 node tools/fetch-imagery.js 17   # Esri → assets/img/campus/ + manifest.json
 node tools/fetch-wayback.js      # capturas históricas → assets/img/campus/wayback/<año>/
-python tools/fetch-sentinel.py   # mosaicos Sentinel-2 → assets/img/campus/sentinel/
 python tools/fetch-landsat.py    # recortes Landsat → assets/img/campus/landsat/
 ```
 
@@ -50,9 +48,13 @@ la más cercana y el mapa lo indica en pantalla.
 `fetch-wayback.js` descarga, para cada año con captura publicada, el mismo
 encuadre que la imagen actual y anota en el manifiesto qué carpeta corresponde a
 cada año. El archivo Wayback de Esri empieza en 2014, así que antes de esa fecha
-la página usa Landsat, y entre 2018 y 2024 completa con Sentinel-2 los años sin
-captura nueva. Cuando un año no tiene imagen propia, el mapa lo dice en pantalla
-(«sin imagen de 1993»).
+la página usa Landsat; entre 2018 y 2024 no hay vuelo nuevo, y esos años muestran
+la captura más cercana de 1,2 m (la fecha real va escrita en el mapa, junto a
+«sin imagen de 2024») en lugar de bajar a los 10 m de Sentinel. Cuando un año no
+tiene imagen propia, el mapa lo dice en pantalla («sin imagen de 1993»).
+
+`fetch-sentinel.py` sigue en el repositorio por si se quiere volver a los mosaicos
+de 10 m, pero la página ya no los carga: la prioridad es la captura de 1,2 m.
 
 `build-campus.js` cachea la respuesta cruda de la API de OSM en `.tmp/osm/map.osm`.
 El mapa se dibuja en SVG: la imagen se compone con una transformación afín (norte
@@ -85,6 +87,6 @@ atribución visible en el mapa.
 - `js/app.js` — recorrido, mapa satelital, leyenda, anexo de fuentes
 - `data/timeline.json` — narrativa y serie anual (modelo)
 - `data/campus.json` — geometría real del campus
-- `assets/img/campus/` — teselas satelitales, capturas Wayback, Sentinel-2 y Landsat por año, y manifiestos
+- `assets/img/campus/` — teselas satelitales, capturas Wayback y Landsat por año, y manifiestos
 - `tools/` — extracción de OSM, descarga de imagen actual e histórica
 - `gee/ndvi_export.js`, `convertir.js` — vía para medir de verdad

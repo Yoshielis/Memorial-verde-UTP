@@ -55,7 +55,7 @@ const barProgress = document.getElementById('barProgress');
 init();
 
 async function init() {
-  let data, campus, imagery, sentinel, landsat;
+  let data, campus, imagery, landsat;
   try {
     const json = (url) => fetch(url, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -67,9 +67,8 @@ async function init() {
     if (!resCampus.ok) throw new Error('HTTP ' + resCampus.status + ' · data/campus.json');
     data = await resData.json();
     campus = await resCampus.json();
-    [imagery, sentinel, landsat] = await Promise.all([
+    [imagery, landsat] = await Promise.all([
       json('assets/img/campus/manifest.json'),
-      json('assets/img/campus/sentinel/manifest.json'),
       json('assets/img/campus/landsat/manifest.json')
     ]);
   } catch (err) {
@@ -79,7 +78,6 @@ async function init() {
 
   state.campus = campus;
   state.imagery = imagery;
-  state.sentinel = sentinel || {};
   state.landsat = landsat || {};
 
   const xs = campus.polygon.map((p) => p[0]);
@@ -265,7 +263,7 @@ function panelMarkup(rec, i) {
         <div class="section__head">
           <span class="idx">01</span>
           <h2>Dimensión</h2>
-          <p>Imagen satelital del campus en ${rec.year} y la superficie perdida ese año, marcada en parches de 500 m². La resolución cambia según el archivo: 1,2 m en las capturas recientes, 10 m en Sentinel-2 y 30 m en Landsat.</p>
+          <p>Imagen satelital del campus en ${rec.year} y la superficie perdida ese año, marcada en parches de 500 m². La resolución cambia según el archivo: 1,2 m en las capturas de Esri y 30 m en Landsat.</p>
         </div>
 
         <div class="map">
@@ -295,9 +293,9 @@ function panelMarkup(rec, i) {
               <span class="key__row"><i class="swatch swatch--ghost"></i> perímetro del campus</span>
             </div>
 
-            <p class="aside__note">Imagen del año: Wayback de Esri (1,2 m), Sentinel-2 (10 m) o Landsat (30 m), según la
-            captura disponible; 1985–2013 es Landsat y se nota en la resolución. Los parches y la serie anual de pérdida
-            son un modelo — ver Fuentes.</p>
+            <p class="aside__note">Imagen del año: captura de Esri/Maxar (1,2 m) desde 2014; si ese año no tiene vuelo
+            propio se muestra la captura más cercana y el mapa escribe su fecha. 1985–2013 es Landsat (30 m) y se nota en
+            la resolución. Los parches y la serie anual de pérdida son un modelo — ver Fuentes.</p>
           </aside>
         </div>
       </section>
@@ -682,48 +680,61 @@ function lossBlocks(rec) {
   return layout;
 }
 
-/* Tres archivos por año, del más nítido al más antiguo: capturas Wayback de
-   Esri (1,2 m, 2014+), mosaicos Sentinel-2 (10 m, 2018+) y Landsat (30 m, 1985+).
-   Se usa la fuente con captura exacta de ese año; si no hay, la más cercana. */
+/* Dos archivos por año, del más nítido al más antiguo: capturas Wayback de
+   Esri/Maxar (1,2 m, 2014+) y recortes Landsat (30 m, 1985+). Wayback manda:
+   si el año no tiene vuelo propio se usa la captura más cercana y el mapa
+   escribe su fecha real. */
+const WAYBACK_SINCE = 2014;
+
 function sourceFor(year) {
   const wb = (state.imagery && state.imagery.wayback) || {};
-  const s2 = state.sentinel || {};
   const ls = state.landsat || {};
-  const all = [];
 
   // El año que cuenta es el de la captura, no la clave del archivo: 2020 puede
-  // seguir mostrando la imagen tomada en 2019.
+  // seguir mostrando la imagen tomada en 2019. Varias claves apuntan a la misma
+  // carpeta, así que se deduplica por carpeta.
+  const way = [];
+  const seen = {};
   for (const y of Object.keys(wb)) {
-    all.push({ year: Number(String(wb[y].date).slice(0, 4)) || +y, kind: 'wayback', file: wb[y].folder, date: wb[y].date, mpp: 1.18 });
+    const w = wb[y];
+    if (seen[w.folder]) continue;
+    seen[w.folder] = true;
+    way.push({ year: Number(String(w.date).slice(0, 4)) || +y, kind: 'wayback', file: w.folder, date: w.date, mpp: 1.18 });
   }
-  for (const y of Object.keys(s2)) all.push({ year: +y, kind: 'sentinel', file: `sentinel/${s2[y].file}`, date: String(y), mpp: s2[y].mpp || 10 });
-  for (const y of Object.keys(ls)) all.push({ year: +y, kind: 'landsat', file: `landsat/${ls[y].file}`, date: ls[y].date, mpp: ls[y].mpp || 30 });
+  const landsat = Object.keys(ls).map((y) => ({
+    year: +y, kind: 'landsat', file: `landsat/${ls[y].file}`, date: ls[y].date, mpp: ls[y].mpp || 30
+  }));
 
-  if (!all.length) return null;
+  // El archivo de Esri empieza en 2014: desde ahí siempre hay una captura nítida.
+  if (year >= WAYBACK_SINCE && way.length) {
+    const hit = pixelFor(way, year);
+    if (hit) return hit;
+  }
+  return pixelFor(landsat, year);
+}
 
-  const exact = all.find((s) => s.year === year);
+// Captura exacta del año; si no existe, la más cercana (a igual distancia, la anterior).
+function pixelFor(list, year) {
+  if (!list.length) return null;
+  const exact = list.find((s) => s.year === year);
   if (exact) return Object.assign({}, exact, { exact: true });
-
-  // sin captura de ese año: la más cercana, prefiriendo la anterior
-  const nearest = all.reduce((best, s) => {
+  const best = list.reduce((acc, s) => {
     const d = Math.abs(s.year - year);
-    if (!best || d < best.d) return { s, d };
-    return best;
+    if (!acc || d < acc.d || (d === acc.d && s.year < acc.s.year)) return { s, d };
+    return acc;
   }, null);
-  return Object.assign({}, nearest.s, { exact: false });
+  return Object.assign({}, best.s, { exact: false });
 }
 
 function creditFor(src) {
   if (!src) return 'Imagen satelital: Esri, Maxar, Earthstar Geographics';
   if (src.kind === 'wayback') return 'Imagen satelital: Esri, Maxar · Wayback';
-  if (src.kind === 'sentinel') return 'Sentinel-2 cloudless by EOX · datos Copernicus';
   return 'Landsat 5/7 · USGS · Planetary Computer';
 }
 
 function sourceLabel(src) {
   if (!src) return 'IMAGEN ACTUAL';
   if (src.kind === 'wayback') return `CAPTURA ${src.date}`;
-  if (src.kind === 'sentinel') return `SENTINEL-2 ${src.year} · 10 M/PX`;
   return `LANDSAT · ${src.mpp} M/PX · ${src.date}`;
 }
 
@@ -743,7 +754,7 @@ function groundMarkup(rec) {
   const b = imagery.bounds;
 
   if (src && src.kind !== 'wayback') {
-    // Sentinel-2 y Landsat ya vienen recortados exactamente a este encuadre.
+    // Landsat ya viene recortado exactamente a este encuadre.
     const width = (b.maxX - b.minX).toFixed(1);
     const height = (b.maxY - b.minY).toFixed(1);
     return out + `<image href="assets/img/campus/${src.file}" x="${b.minX.toFixed(1)}" y="${(-b.maxY).toFixed(1)}" width="${width}" height="${height}" preserveAspectRatio="none" transform="scale(1,-1)"/>`;
@@ -898,12 +909,11 @@ function sourcesMarkup() {
             <span class="source__tag">Dato real</span>
             <h3>Imagen satelital por año</h3>
             <p>Cada capítulo muestra la imagen de su época, de la más nítida a la más antigua: <b>Wayback</b> de Esri
-            (1,2 m/píxel, capturas de 2014–2017, 2019 y 2023), <b>Sentinel-2</b> de Copernicus vía EOX
-            (10 m/píxel, mosaicos anuales 2018 y 2020–2022, 2024) y <b>Landsat 5/7</b> del USGS
-            (30 m/píxel, 1985–2013). 1993 y 1995 no tienen escena despejada: muestran la de 1992 y 1994 y el mapa lo
+            (1,2 m/píxel, capturas de 2014–2017, 2019 y 2023, la misma que sirve de base al mapa) y <b>Landsat 5/7</b>
+            del USGS (30 m/píxel, 1985–2013). Entre 2018 y 2024 no hay vuelo nuevo en el archivo: esos años repiten la
+            captura más cercana y el mapa escribe su fecha. 1993 y 1995 tampoco tienen escena despejada y el mapa lo
             advierte. Google Earth no permite descargar ni su imagen ni su malla.</p>
             <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery Wayback</a>
-            <a href="https://tiles.maps.eox.at/" target="_blank" rel="noopener">Sentinel-2 cloudless · EOX / Copernicus</a>
             <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2" target="_blank" rel="noopener">Landsat Collection 2 · USGS / Planetary Computer</a>
           </article>
 
