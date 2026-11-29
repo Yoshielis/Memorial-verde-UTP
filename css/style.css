@@ -538,8 +538,8 @@ body::before {
 .diorama text { font-family: var(--mono); }
 .diorama .lbl { font-size: 10.5px; fill: rgba(236, 231, 220, 0.9); letter-spacing: 0.05em; }
 .diorama .lbl--big { font-size: 15px; fill: #f6efe2; letter-spacing: 0.01em; font-weight: 500; }
-.diorama .lbl--clay { fill: #f2a98d; }
-.diorama .lbl--mute { fill: rgba(236, 231, 220, 0.55); font-size: 9.5px; }
+.diorama .lbl--clay { fill: #f6b195; }
+.diorama .lbl--mute { fill: rgba(236, 231, 220, 0.6); font-size: 9.5px; }
 .diorama .halo { paint-order: stroke; stroke: #080d0a; stroke-width: 4px; stroke-linejoin: round; }
 
 .map__tools {
@@ -636,10 +636,23 @@ body::before {
 }
 
 .swatch { width: 11px; height: 11px; flex: none; border-radius: 2px; }
-.swatch--veg { background: linear-gradient(140deg, #35674a, #1b3527); box-shadow: inset 0 0 0 1px rgba(160, 200, 160, 0.4); }
-.swatch--loss { background: linear-gradient(140deg, #e8834f, #a63f22); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
-.swatch--built { background: linear-gradient(140deg, #a9a196, #6f6960); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.swatch--veg { background: linear-gradient(140deg, #3cba32, #23801f); box-shadow: inset 0 0 0 1px rgba(160, 200, 160, 0.4); }
+.swatch--tree { background: radial-gradient(circle at 40% 35%, #4cb43a 0 45%, #2f8b2a 46%); border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(20, 50, 25, 0.5); }
+.swatch--loss { background: linear-gradient(140deg, #fdf6ee, #d9bda6); box-shadow: inset 0 0 0 1px rgba(176, 104, 66, 0.6); }
+.swatch--built { background: linear-gradient(140deg, #ffffff, #cbd3cc); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
 .swatch--ghost { background: repeating-linear-gradient(90deg, var(--lime) 0 3px, transparent 3px 6px); height: 2px; border-radius: 0; }
+
+.aside__trees {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  color: rgba(236, 231, 220, 0.72);
+  border-top: 1px solid var(--line-soft);
+  padding-top: 10px;
+}
+
+.aside__trees b { color: var(--bone); font-weight: 500; }
+.aside__trees b.is-clay { color: #e2683f; }
 
 .aside__note {
   margin-top: auto;
@@ -1076,7 +1089,7 @@ body::before {
 .method a { color: var(--lime); text-decoration: none; border-bottom: 1px solid rgba(215, 242, 107, 0.3); }
 .method code { font-family: var(--mono); font-size: 0.85em; color: var(--bone); }
 
-.diorama__ground image { pointer-events: none; }
+.diorama__ground { pointer-events: none; }
 
 @media (max-width: 860px) {
   .sources { grid-template-columns: minmax(0, 1fr); }

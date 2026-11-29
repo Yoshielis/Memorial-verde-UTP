@@ -150,19 +150,39 @@ async function main() {
     if (Math.hypot(pts[0][0] - pts[pts.length - 1][0], pts[0][1] - pts[pts.length - 1][1]) < 0.5) pts.pop();
     if (pts.length < 3) continue;
     const c = centroid(pts);
-    if (!inside(c, ring)) continue;
     const levels = Number(w.tags['building:levels']) || null;
     const height = Number(String(w.tags.height || '').replace(',', '.')) || null;
-    buildings.push({
+    const item = {
       name: w.tags.name || w.tags['name:es'] || null,
       levels,
       height: height || (levels ? +(levels * 3.4).toFixed(1) : null),
       area: Math.round(area(pts)),
       center: [round(c[0]), round(c[1])],
       outline: simplify(pts, 0.8).map(([x, y]) => [round(x), round(y)])
-    });
+    };
+    if (inside(c, ring)) buildings.push(item);
   }
   buildings.sort((a, b) => b.area - a.area);
+
+  const roads = [];
+  const ROAD_WIDTH = {
+    motorway: 14, motorway_link: 9, trunk: 12, trunk_link: 8,
+    primary: 11, primary_link: 7, secondary: 9, secondary_link: 6,
+    tertiary: 8, residential: 6, unclassified: 6, service: 4.5,
+    footway: 2.2, path: 2, cycleway: 2.5, pedestrian: 3.5
+  };
+  for (const w of ways) {
+    const hw = w.tags.highway;
+    if (!hw || !ROAD_WIDTH[hw]) continue;
+    const pts = w.refs.map((r) => nodes.get(r)).filter(Boolean).map(project);
+    if (pts.length < 2) continue;
+    if (!pts.some(([x, y]) => Math.abs(x) <= 780 && Math.abs(y) <= 780)) continue;
+    roads.push({
+      kind: hw,
+      w: ROAD_WIDTH[hw],
+      pts: simplify(pts, 1.5).map(([x, y]) => [round(x), round(y)])
+    });
+  }
 
   const green = [];
   const isGreen = (t) =>
@@ -202,6 +222,7 @@ async function main() {
     },
     polygon: campusPoly,
     buildings,
+    roads,
     green
   };
 
@@ -209,7 +230,7 @@ async function main() {
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1));
 
   console.log('campus', (data.meta.campusAreaM2 / 10000).toFixed(2), 'ha ·', data.polygon.length, 'vértices');
-  console.log('edificios', buildings.length, '· huella', (buildings.reduce((s, b) => s + b.area, 0) / 10000).toFixed(2), 'ha');
+  console.log('edificios', buildings.length, '· vías', roads.length);
   console.log('verde mapeado', (data.meta.greenMappedM2 / 10000).toFixed(2), 'ha en', green.length, 'polígonos');
   console.log('→', path.relative(process.cwd(), OUT), (fs.statSync(OUT).size / 1024).toFixed(0) + ' KB');
 }

@@ -2,12 +2,42 @@
  "zoom": 17,
  "tileSize": 256,
  "bounds": {
-  "minX": -751.8,
-  "maxX": 501.7,
+  "minX": -1039.1499999999999,
+  "maxX": 789.05,
   "minY": -480.3,
   "maxY": 738.5
  },
  "tiles": [
+  {
+   "file": "17-36575-62234.jpg",
+   "x": -1317,
+   "y": 976,
+   "mpp": 1.18
+  },
+  {
+   "file": "17-36575-62235.jpg",
+   "x": -1317,
+   "y": 676,
+   "mpp": 1.18
+  },
+  {
+   "file": "17-36575-62236.jpg",
+   "x": -1317,
+   "y": 376,
+   "mpp": 1.18
+  },
+  {
+   "file": "17-36575-62237.jpg",
+   "x": -1317,
+   "y": 77,
+   "mpp": 1.18
+  },
+  {
+   "file": "17-36575-62238.jpg",
+   "x": -1317,
+   "y": -223,
+   "mpp": 1.18
+  },
   {
    "file": "17-36576-62234.jpg",
    "x": -1015,
@@ -191,5 +221,62 @@
  ],
  "attribution": "Imagen satelital: Esri, Maxar, Earthstar Geographics",
  "source": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
- "fetched": "2026-11-29"
+ "fetched": "2026-11-29",
+ "wayback": {
+  "2014": {
+   "folder": "wayback/2014",
+   "date": "2014-12-30",
+   "digest": "a5827e50c69150b73864557ebab8d5fd3c1c8c2b"
+  },
+  "2015": {
+   "folder": "wayback/2015",
+   "date": "2015-12-16",
+   "digest": "71a00a7ab444a29252e3bc5c7190b86dcd40e7b5"
+  },
+  "2016": {
+   "folder": "wayback/2016",
+   "date": "2016-12-20",
+   "digest": "2c2ef70d2df402cc9b3d2c1612beb1585c97341a"
+  },
+  "2017": {
+   "folder": "wayback/2017",
+   "date": "2017-11-16",
+   "digest": "a99b2d0c7916be4cece08add3604760eb7c6a4e9"
+  },
+  "2018": {
+   "folder": "wayback/2017",
+   "date": "2017-11-16",
+   "digest": "a99b2d0c7916be4cece08add3604760eb7c6a4e9"
+  },
+  "2019": {
+   "folder": "wayback/2019",
+   "date": "2019-12-12",
+   "digest": "02cb8eb1d15595fbedccebd1a19d1c573d9abe56"
+  },
+  "2020": {
+   "folder": "wayback/2019",
+   "date": "2019-12-12",
+   "digest": "02cb8eb1d15595fbedccebd1a19d1c573d9abe56"
+  },
+  "2021": {
+   "folder": "wayback/2019",
+   "date": "2019-12-12",
+   "digest": "02cb8eb1d15595fbedccebd1a19d1c573d9abe56"
+  },
+  "2022": {
+   "folder": "wayback/2019",
+   "date": "2019-12-12",
+   "digest": "02cb8eb1d15595fbedccebd1a19d1c573d9abe56"
+  },
+  "2023": {
+   "folder": "wayback/2023",
+   "date": "2023-12-07",
+   "digest": "27a7f27ca9c3a85d0ef4395823b05703579ad5de"
+  },
+  "2024": {
+   "folder": "wayback/2023",
+   "date": "2023-12-07",
+   "digest": "27a7f27ca9c3a85d0ef4395823b05703579ad5de"
+  }
+ }
 }

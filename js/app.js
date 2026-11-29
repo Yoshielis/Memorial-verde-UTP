@@ -92,6 +92,9 @@ async function init() {
     rec.share = (rec.areaM2 / base) * 100;
   });
 
+  // Las celdas de pérdida se reparten por año según la serie anual.
+  assignLossTiles();
+
   state.projects = state.years
     .filter((rec) => rec.project)
     .map((rec) => Object.assign({}, rec.project, { year: rec.year }));
@@ -255,20 +258,15 @@ function panelMarkup(rec, i) {
         <div class="section__head">
           <span class="idx">01</span>
           <h2>Dimensión</h2>
-          <p>Modelo 3D del campus real: imagen satelital, ${state.campus.buildings.length} edificios y la superficie perdida en ${rec.year} como bloques de 500 m². Arrastra para girar.</p>
+          <p>Imagen satelital del campus y la superficie perdida en ${rec.year}, marcada en parches de 500 m² sobre las áreas verdes. Solo se muestra el área de la UTP.</p>
         </div>
 
         <div class="map">
           <div class="map__stage">
             <div class="diorama-wrap" data-diorama></div>
-            <span class="map__hint">arrastra · doble clic restablece</span>
+            <span class="map__hint">norte arriba</span>
             <div class="map__tools">
-              <button class="tool" type="button" data-act="rot-l" aria-label="Girar a la izquierda">⟲ girar</button>
-              <button class="tool" type="button" data-act="rot-r" aria-label="Girar a la derecha">⟳</button>
-              <button class="tool" type="button" data-act="top">planta</button>
-              <button class="tool" type="button" data-act="iso">3D</button>
               <button class="tool is-on" type="button" data-act="ghost" aria-label="Mostrar u ocultar el perímetro del campus">perímetro</button>
-              <button class="tool" type="button" data-act="reset">restablecer</button>
             </div>
           </div>
 
@@ -279,20 +277,20 @@ function panelMarkup(rec, i) {
             </div>
 
             <div class="aside__eq">
-              <span><b>${blocks}</b> ${blocks === 1 ? 'bloque' : 'bloques'} de 500 m²</span>
+              <span><b>${blocks}</b> ${blocks === 1 ? 'parche' : 'parches'} de 500 m²</span>
               <span><b>${fmt1(rec.lossM2 / 7140)}</b> canchas de fútbol</span>
               <span><b>${fmtInt(rec.lossM2 / 60)}</b> apartamentos de 60 m²</span>
             </div>
 
             <div class="key">
-              <span class="key__row"><i class="swatch swatch--veg"></i> campus y áreas verdes mapeadas</span>
-              <span class="key__row"><i class="swatch swatch--loss"></i> pérdida de ${rec.year} (modelo)</span>
-              <span class="key__row"><i class="swatch swatch--built"></i> edificios del campus (OSM)</span>
+              <span class="key__row"><i class="swatch swatch--veg"></i> cobertura vegetal en la imagen</span>
+              <span class="key__row"><i class="swatch swatch--loss"></i> pérdida de ${rec.year} · parches de 500 m²</span>
               <span class="key__row"><i class="swatch swatch--ghost"></i> perímetro del campus</span>
             </div>
 
-            <p class="aside__note">Base real: satélite Esri y huellas de OpenStreetMap. La superficie construida
-            (${fmt2(state.campus.buildings.reduce((s, b) => s + b.area, 0) / 10000)} ha) está medida; la serie anual de pérdida es un modelo — ver Fuentes.</p>
+            <p class="aside__note">Imagen satelital: archivo histórico de Esri (Maxar, Earthstar Geographics), la misma
+            familia que usa Google Earth. Cada año muestra su captura más cercana; el archivo empieza en 2014. Los
+            parches y la serie anual de pérdida son un modelo — ver Fuentes.</p>
           </aside>
         </div>
       </section>
@@ -353,7 +351,7 @@ function panelMarkup(rec, i) {
 
         <footer class="foot">
           <span>Serie: <b>modelo ilustrativo</b> · polígono del campus ${fmt1(state.campus.meta.campusAreaM2 / 10000)} ha (OSM) · ${rec.era}</span>
-          <span class="foot__warn">Las cifras anuales, los estados del arbolado y la mayoría de las obras son parte del modelo; la geometría y la imagen sí son datos reales (ver Fuentes).</span>
+          <span class="foot__warn">Las cifras anuales, los estados del arbolado y la mayoría de las obras son parte del modelo; la imagen satelital y el perímetro sí son datos reales (ver Fuentes).</span>
         </footer>
       </section>
 
@@ -518,30 +516,9 @@ function onTrackClick(event) {
   if (!view) return;
 
   switch (button.dataset.act) {
-    case 'rot-l':
-      tweenView(panel, index, view.az - 45, view.tilt);
-      break;
-    case 'rot-r':
-      tweenView(panel, index, view.az + 45, view.tilt);
-      break;
-    case 'top':
-      tweenView(panel, index, view.az, 22);
-      break;
-    case 'iso':
-      tweenView(panel, index, view.az, 56);
-      break;
     case 'ghost':
       view.ghost = !view.ghost;
       button.classList.toggle('is-on', view.ghost);
-      drawDiorama(panel, index);
-      break;
-    case 'reset':
-      view.az = 38;
-      view.tilt = 56;
-      view.ghost = true;
-      panel.querySelectorAll('[data-act]').forEach((b) => {
-        if (b.dataset.act === 'ghost') b.classList.add('is-on');
-      });
       drawDiorama(panel, index);
       break;
     default:
@@ -594,67 +571,45 @@ function ensureDiorama(index) {
   drawDiorama(panel, index);
 }
 
-/* ---------------------------------------------------------------- maqueta --- */
+/* ------------------------------------------------------------------ mapa --- */
+/* Base: teselas satelitales (Esri/Maxar, la misma familia de imágenes que usa
+   Google Earth). Sin modelado 3D: mapa plano, norte arriba, y la pérdida del
+   año marcada como parches de 500 m². */
 
-const VIEW_DEFAULT = { az: 38, tilt: 56, ghost: true };
-const Z_EXAGGERATION = 2.1;
-const SCALE = 0.5;
-const ORIGIN_X = 450;
-const ORIGIN_Y = 330;
+const MAP_W = 900;
+const MAP_H = 600;
+const MAP_PAD = 0;
 const TILE_M2 = 500;
+const VIEW_DEFAULT = { ghost: true };
 
-const PAL_BUILT = {
-  side: (f) => `hsl(36, 8%, ${(40 + f * 16).toFixed(1)}%)`,
-  top: 'hsl(38, 10%, 66%)'
-};
-const PAL_NEW = {
-  side: (f) => `hsl(76, 34%, ${(31 + f * 14).toFixed(1)}%)`,
-  top: 'hsl(74, 52%, 66%)'
-};
-const PAL_LOSS = {
-  side: (f) => `hsl(14, 52%, ${(32 + f * 14).toFixed(1)}%)`,
-  top: 'hsl(16, 62%, 55%)'
-};
-
-function projector(az, tilt) {
-  const a = (az * Math.PI) / 180;
-  const t = (tilt * Math.PI) / 180;
-  const ca = Math.cos(a), sa = Math.sin(a);
-  const ct = Math.cos(t), st = Math.sin(t);
-
+function mapFit() {
+  const b = (state.imagery && state.imagery.bounds) || state.campusBounds;
+  const spanX = Math.max(1, b.maxX - b.minX);
+  const spanY = Math.max(1, b.maxY - b.minY);
+  const s = Math.min((MAP_W - MAP_PAD * 2) / spanX, (MAP_H - MAP_PAD * 2) / spanY);
   return {
-    ca, sa, ct, st, scale: SCALE,
-    p(x, y, z = 0) {
-      return [
-        ORIGIN_X + (x * ca - y * sa) * SCALE,
-        ORIGIN_Y + ((x * sa + y * ca) * ct - z * Z_EXAGGERATION * st) * SCALE
-      ];
-    },
-    depth(x, y) {
-      return x * sa + y * ca;
-    }
+    s,
+    ox: MAP_W / 2 - ((b.minX + b.maxX) / 2) * s,
+    oy: MAP_H / 2 + ((b.minY + b.maxY) / 2) * s
   };
 }
 
-/* El plano del suelo es una transformación afín: una matriz de SVG basta para
-   girar la imagen satelital y las huellas sin reconstruir el DOM. */
-function groundMatrix(view) {
-  const P = projector(view.az, view.tilt);
-  return `matrix(${(P.ca * SCALE).toFixed(5)} ${(P.sa * P.ct * SCALE).toFixed(5)} ${(-P.sa * SCALE).toFixed(5)} ${(P.ca * P.ct * SCALE).toFixed(5)} ${ORIGIN_X} ${ORIGIN_Y})`;
+/* Metros locales → píxeles, con el norte hacia arriba. */
+function groundMatrix() {
+  const f = mapFit();
+  return `matrix(${f.s.toFixed(5)} 0 0 ${(-f.s).toFixed(5)} ${f.ox.toFixed(1)} ${f.oy.toFixed(1)})`;
+}
+
+function toScreen(f, x, y) {
+  return [f.ox + x * f.s, f.oy - y * f.s];
 }
 
 function polyPath(pts) {
   return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z';
 }
 
-function signedArea(pts) {
-  let s = 0;
-  for (let i = 0; i < pts.length; i++) {
-    const [x1, y1] = pts[i];
-    const [x2, y2] = pts[(i + 1) % pts.length];
-    s += x1 * y2 - x2 * y1;
-  }
-  return s / 2;
+function linePath(pts) {
+  return 'M' + pts.map((p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L');
 }
 
 function insidePolygon(x, y, ring) {
@@ -667,293 +622,179 @@ function insidePolygon(x, y, ring) {
   return inside;
 }
 
-function polyPrism(P, pts, height, palette, tip = '') {
-  const h = Math.max(2, height);
-  const out = [];
-  const n = pts.length;
-  if (n < 3) return out;
-  const ccw = signedArea(pts) > 0;
+/* Retícula única de 500 m² sobre el verde del campus. Cada año consume las
+   celdas siguientes (las más cercanas a lo ya construido), así ninguna se
+   repite y la pérdida acumulada coincide con la serie anual. */
+function lossTilePool() {
+  const campus = state.campus;
+  const poly = campus.polygon;
+  const greens = campus.green.map((g) => g.outline);
+  const centers = campus.buildings.map((b) => b.center);
+  const step = Math.sqrt(TILE_M2);
+  const xs = poly.map((p) => p[0]);
+  const ys = poly.map((p) => p[1]);
+  const minX = Math.min(...xs), maxX = Math.max(...xs);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const pool = [];
 
-  for (let i = 0; i < n; i++) {
-    const a = pts[i];
-    const b = pts[(i + 1) % n];
-    let nx = b[1] - a[1];
-    let ny = -(b[0] - a[0]);
-    if (!ccw) { nx = -nx; ny = -ny; }
-    const len = Math.hypot(nx, ny) || 1;
-    nx /= len;
-    ny /= len;
-    const facing = nx * P.sa + ny * P.ca;
-    if (facing <= 0.02) continue;
+  for (let x = minX; x <= maxX; x += step) {
+    for (let y = minY; y <= maxY; y += step) {
+      const cx = x + step / 2;
+      const cy = y + step / 2;
+      if (!insidePolygon(cx, cy, poly)) continue;
+      if (!greens.some((g) => insidePolygon(cx, cy, g))) continue;
+      if (campus.buildings.some((b) => insidePolygon(cx, cy, b.outline))) continue;
 
-    const quad = [
-      P.p(a[0], a[1], 0), P.p(b[0], b[1], 0),
-      P.p(b[0], b[1], h), P.p(a[0], a[1], h)
-    ];
-    out.push({
-      depth: P.depth((a[0] + b[0]) / 2, (a[1] + b[1]) / 2),
-      el: `<path d="${polyPath(quad)}" fill="${palette.side(facing)}" stroke="rgba(6,10,8,.42)" stroke-width=".6">${tip}</path>`
-    });
+      let d = Infinity;
+      for (const c of centers) d = Math.min(d, Math.hypot(cx - c[0], cy - c[1]));
+      const seed = Math.abs(Math.sin(cx * 12.9898 + cy * 78.233) * 43758.5453) % 1;
+      pool.push({ cx, cy, d: d + seed * 8 });
+    }
   }
 
-  const top = pts.map(([x, y]) => P.p(x, y, h));
-  const cx = pts.reduce((s, p) => s + p[0], 0) / n;
-  const cy = pts.reduce((s, p) => s + p[1], 0) / n;
-  out.push({
-    depth: P.depth(cx, cy) - 0.01,
-    el: `<path d="${polyPath(top)}" fill="${palette.top}" stroke="rgba(6,10,8,.4)" stroke-width=".6">${tip}</path>`
-  });
-  return out;
+  pool.sort((a, b) => a.d - b.d);
+  return pool;
 }
 
-function square(cx, cy, side) {
-  const h = side / 2;
-  return [[cx - h, cy - h], [cx + h, cy - h], [cx + h, cy + h], [cx - h, cy + h]];
+function assignLossTiles() {
+  const pool = lossTilePool();
+  let i = 0;
+  for (const rec of state.years) {
+    const n = rec.lossM2 > 0 ? Math.max(1, Math.round(rec.lossM2 / TILE_M2)) : 0;
+    rec.tiles = pool.slice(i, i + n);
+    i += n;
+  }
 }
 
-/* Base: teselas satelitales locales (Esri World Imagery) + áreas verdes
-   mapeadas en OpenStreetMap. Todo en metros del campus, sin claves de API. */
-function groundMarkup() {
+function lossBlocks(rec) {
+  const list = rec.tiles || [];
+  const layout = { list, count: list.length, cx: 0, cy: 0 };
+  if (!list.length) return layout;
+  layout.cx = list.reduce((s, t) => s + t.cx, 0) / list.length;
+  layout.cy = list.reduce((s, t) => s + t.cy, 0) / list.length;
+  return layout;
+}
+
+/* Captura histórica aplicable a un año: la más reciente publicada hasta ese
+   año. El archivo Wayback de Esri empieza en 2014, así que los años anteriores
+   muestran la captura más antigua disponible. */
+function captureFor(year) {
+  const wb = state.imagery && state.imagery.wayback;
+  if (!wb) return null;
+  const years = Object.keys(wb).map(Number).sort((a, b) => a - b);
+  if (!years.length) return null;
+  let pick = years[0];
+  for (const y of years) if (y <= year) pick = y;
+  return Object.assign({ year: pick }, wb[pick]);
+}
+
+/* Teselas satelitales en metros locales. El ráster se voltea para que el norte
+   quede arriba en el mundo. */
+function groundMarkup(rec) {
   const imagery = state.imagery;
-  let out = '';
+  let out = `<rect x="-3000" y="-3000" width="6000" height="6000" fill="#0a1210"/>`;
 
-  if (imagery) {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-
-    for (const tile of imagery.tiles) {
-      const span = imagery.tileSize * tile.mpp;
-      x0 = Math.min(x0, tile.x);
-      y0 = Math.min(y0, tile.y - span);
-      x1 = Math.max(x1, tile.x + span);
-      y1 = Math.max(y1, tile.y);
-      // el ráster trae el norte arriba; el mundo local crece hacia el norte,
-      // así que se refleja en Y para que las huellas caigan sobre la imagen
-      out += `<image href="assets/img/campus/${tile.file}" x="${tile.x.toFixed(1)}" y="${(-tile.y).toFixed(1)}" width="${span.toFixed(1)}" height="${span.toFixed(1)}" preserveAspectRatio="none" transform="scale(1,-1)"/>`;
-    }
-    out += `<rect x="${x0.toFixed(1)}" y="${y0.toFixed(1)}" width="${(x1 - x0).toFixed(1)}" height="${(y1 - y0).toFixed(1)}" fill="#08120c" opacity="0.3"/>`;
-  } else {
-    const b = state.campusBounds;
-    out += `<rect x="${b.minX.toFixed(1)}" y="${b.minY.toFixed(1)}" width="${(b.maxX - b.minX).toFixed(1)}" height="${(b.maxY - b.minY).toFixed(1)}" fill="#13261b"/>`;
+  if (!imagery) {
+    const f = mapFit();
+    const site = state.campus.polygon.map(([x, y]) => toScreen(f, x, y));
+    return out + `<path d="${polyPath(site)}" fill="#1b2a21"/>`;
   }
 
-  // Zonas verdes específicas (parques, canchas, bosquetes): el polígono
-  // genérico de bosque cubre casi todo el campus y solo enturbiaría la imagen.
-  for (const g of state.campus.green) {
-    if (g.area > 26000) continue;
-    out += `<path d="${polyPath(g.outline)}" fill="rgba(126,176,124,.14)" stroke="rgba(126,176,124,.26)" stroke-width=".8"/>`;
+  const cap = captureFor(rec ? rec.year : 9999);
+  const prefix = cap ? cap.folder + '/' : '';
+  for (const tile of imagery.tiles) {
+    const span = imagery.tileSize * tile.mpp;
+    out += `<image href="assets/img/campus/${prefix}${tile.file}" x="${tile.x.toFixed(1)}" y="${(-tile.y).toFixed(1)}" width="${span.toFixed(1)}" height="${span.toFixed(1)}" preserveAspectRatio="none" transform="scale(1,-1)"/>`;
   }
-
   return out;
 }
 
-function matchedBuilding(rec) {
-  const name = rec.project && rec.project.osm;
-  if (!name) return null;
-  return state.campus.buildings.find((b) => b.name === name) || null;
-}
-
-function lossAnchor(rec) {
-  const building = matchedBuilding(rec);
-  const campus = state.campus.polygon;
-  const base = building ? building.center : [0, 0];
-  const angle = ((rec.year * 47) % 360) * Math.PI / 180;
-  const radius = building ? 55 : 120;
-
-  for (let step = 0; step < 4; step++) {
-    const a = angle + step * 1.1;
-    const x = base[0] + Math.cos(a) * (radius + step * 55);
-    const y = base[1] + Math.sin(a) * (radius + step * 55);
-    if (insidePolygon(x, y, campus)) return [x, y];
-  }
-  return [base[0], base[1]];
-}
-
-function solidsMarkup(rec, view) {
-  const P = projector(view.az, view.tilt);
-  const faces = [];
+function overlayMarkup(rec, view) {
+  const f = mapFit();
+  const out = [];
   const labels = [];
-  const newName = rec.project && rec.project.osm;
-  let newBuilding = null;
 
-  for (const b of state.campus.buildings) {
-    const isNew = newName && b.name === newName;
-    const height = b.height || (b.levels ? b.levels * 3.4 : 11);
-    const tip = b.name
-      ? `<title>${escapeXml(b.name)}${b.area ? ' · ' + fmtInt(b.area) + ' m² de huella' : ''}</title>`
-      : '';
-    faces.push(...polyPrism(P, b.outline, height, isNew ? PAL_NEW : PAL_BUILT, tip));
-    if (isNew) newBuilding = { b, height };
-  }
-
-  if (newBuilding) {
-    const { b, height } = newBuilding;
-    const anchor = P.p(b.center[0], b.center[1], height + 4);
-    const lx = clamp(anchor[0] + 26, 90, 700);
-    const ly = clamp(anchor[1] - 26, 46, 540);
-    labels.push(`<g>
-      <line x1="${anchor[0].toFixed(1)}" y1="${anchor[1].toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 8).toFixed(1)}" stroke="rgba(215,242,107,.55)" stroke-width="1"/>
-      <circle cx="${anchor[0].toFixed(1)}" cy="${anchor[1].toFixed(1)}" r="2.2" fill="#d7f26b"/>
-      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" class="lbl lbl--big halo" style="fill:#d7f26b">${escapeXml(b.name || rec.project.name)}</text>
-      <text x="${lx.toFixed(1)}" y="${(ly + 14).toFixed(1)}" class="lbl lbl--mute halo">${fmtInt(b.area)} m² de huella</text>
-    </g>`);
-  }
-
-  const count = rec.lossM2 > 0 ? Math.max(1, Math.round(rec.lossM2 / TILE_M2)) : 0;
-
-  if (count > 0) {
-    const anchor = lossAnchor(rec);
-    const side = Math.sqrt(TILE_M2);
-    const gap = 5;
-    const cols = Math.ceil(Math.sqrt(count));
-    const rows = Math.ceil(count / cols);
-    const angle = ((rec.year * 31) % 360) * Math.PI / 180;
-    const ox = Math.cos(angle) * 22;
-    const oy = Math.sin(angle) * 22;
-    const totalW = cols * side + (cols - 1) * gap;
-    const totalD = rows * side + (rows - 1) * gap;
-
-    let n = 0;
-    for (let row = 0; row < rows; row++) {
-      for (let col = 0; col < cols && n < count; col++, n++) {
-        const cx = anchor[0] + ox + (col - (cols - 1) / 2) * (side + gap);
-        const cy = anchor[1] + oy + (row - (rows - 1) / 2) * (side + gap);
-        faces.push(...polyPrism(P, square(cx, cy, side), 9, PAL_LOSS,
-          `<title>Bloque de 500 m² · pérdida de ${rec.year}</title>`));
-      }
-    }
-
-    const top = P.p(anchor[0] + ox, anchor[1] + oy, 9);
-    const labelX = clamp(top[0], 140, 760);
-    const labelY = clamp(top[1] - 46, 44, 520);
-    const mid = P.p(anchor[0] + ox + totalW / 2, anchor[1] + oy - totalD / 2);
-    labels.push(`<g>
-      <line x1="${top[0].toFixed(1)}" y1="${(top[1] - 8).toFixed(1)}" x2="${labelX.toFixed(1)}" y2="${(labelY + 10).toFixed(1)}" stroke="rgba(242,169,141,.55)" stroke-width="1"/>
-      <text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" class="lbl lbl--big lbl--clay halo">≈ ${fmtInt(rec.lossM2)} m²</text>
-      <text x="${labelX.toFixed(1)}" y="${(labelY + 15).toFixed(1)}" text-anchor="middle" class="lbl lbl--mute halo">${count} ${count === 1 ? 'bloque' : 'bloques'} de 500 m² · modelo</text>
-      <line x1="${(mid[0] - totalW * 0.25).toFixed(1)}" y1="${(mid[1] + 6).toFixed(1)}" x2="${(mid[0] + totalW * 0.25).toFixed(1)}" y2="${(mid[1] + 6).toFixed(1)}" stroke="rgba(242,169,141,.45)"/>
-    </g>`);
-  }
-
+  const site = state.campus.polygon.map(([x, y]) => toScreen(f, x, y));
   if (view.ghost) {
-    labels.push(`<path d="${polyPath(state.campus.polygon.map(([x, y]) => P.p(x, y, 0)))}" fill="none" stroke="rgba(215,242,107,.5)" stroke-width="1.2" stroke-dasharray="7 7"/>`);
+    out.push(`<path d="${polyPath(site)}" fill="none" stroke="rgba(215,242,107,.8)" stroke-width="1.4" stroke-dasharray="8 6"/>`);
   }
 
-  const o = P.p(0, 0);
-  const north = P.p(0, 140);
-  const ndx = north[0] - o[0];
-  const ndy = north[1] - o[1];
-  const nlen = Math.hypot(ndx, ndy) || 1;
-  const ux = ndx / nlen;
-  const uy = ndy / nlen;
+  const layout = lossBlocks(rec);
+  if (layout.count) {
+    const side = Math.sqrt(TILE_M2);
+    let d = '';
+    for (const t of layout.list) {
+      const x0 = t.cx - side / 2;
+      const y0 = t.cy - side / 2;
+      d += polyPath([
+        toScreen(f, x0, y0),
+        toScreen(f, x0 + side, y0),
+        toScreen(f, x0 + side, y0 + side),
+        toScreen(f, x0, y0 + side)
+      ]);
+    }
+    out.push(`<path d="${d}" fill="rgba(226,104,63,.34)" stroke="rgba(255,198,170,.85)" stroke-width="0.9"/>`);
 
+    const c = toScreen(f, layout.cx, layout.cy);
+    const lx = clamp(c[0], 150, 750);
+    const ly = clamp(c[1] - 46, 70, 500);
+    labels.push(`<g>
+      <line x1="${c[0].toFixed(1)}" y1="${c[1].toFixed(1)}" x2="${lx.toFixed(1)}" y2="${(ly + 10).toFixed(1)}" stroke="rgba(255,198,170,.7)" stroke-width="1"/>
+      <circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.4" fill="#f2a98d"/>
+      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" class="lbl lbl--big lbl--clay halo">≈ ${fmtInt(rec.lossM2)} m²</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 15).toFixed(1)}" text-anchor="middle" class="lbl lbl--mute halo">${layout.count} ${layout.count === 1 ? 'parche' : 'parches'} de 500 m²</text>
+    </g>`);
+  }
+
+  const cap = captureFor(rec.year);
+  if (cap) {
+    const txt = cap.year > rec.year
+      ? `CAPTURA ${cap.date} · SIN IMAGEN DE ${rec.year}`
+      : `CAPTURA ${cap.date}`;
+    labels.push(`<text x="858" y="26" text-anchor="end" class="lbl lbl--mute halo">${txt}</text>`);
+  }
+
+  const bar = 100 * f.s;
+  const credit = `${(state.imagery && state.imagery.attribution) || 'Imagen satelital: Esri, Maxar, Earthstar Geographics'} · Wayback`;
   labels.push(`<g>
-    <line x1="822" y1="86" x2="${(822 + ux * 24).toFixed(1)}" y2="${(86 + uy * 24).toFixed(1)}" stroke="rgba(236,231,220,.7)" stroke-width="1.2"/>
-    <circle cx="${(822 + ux * 24).toFixed(1)}" cy="${(86 + uy * 24).toFixed(1)}" r="2" fill="#d7f26b"/>
-    <text x="${(822 + ux * 34).toFixed(1)}" y="${(86 + uy * 34 + 3).toFixed(1)}" class="lbl">N</text>
+    <line x1="42" y1="552" x2="${(42 + bar).toFixed(1)}" y2="552" stroke="rgba(236,231,220,.6)"/>
+    <line x1="42" y1="547" x2="42" y2="557" stroke="rgba(236,231,220,.6)"/>
+    <line x1="${(42 + bar).toFixed(1)}" y1="547" x2="${(42 + bar).toFixed(1)}" y2="557" stroke="rgba(236,231,220,.6)"/>
+    <text x="42" y="542" class="lbl lbl--mute halo">100 m</text>
+    <text x="42" y="574" class="lbl lbl--mute halo">${escapeXml(credit)}</text>
   </g>`);
 
-  const barW = 100 * SCALE;
-  labels.push(`<g>
-    <line x1="42" y1="552" x2="${(42 + barW).toFixed(1)}" y2="552" stroke="rgba(236,231,220,.55)"/>
-    <line x1="42" y1="547" x2="42" y2="557" stroke="rgba(236,231,220,.55)"/>
-    <line x1="${(42 + barW).toFixed(1)}" y1="547" x2="${(42 + barW).toFixed(1)}" y2="557" stroke="rgba(236,231,220,.55)"/>
-    <text x="42" y="542" class="lbl lbl--mute">100 m</text>
-    <text x="42" y="574" class="lbl lbl--mute">CAMPUS · ${fmt1(state.campus.meta.campusAreaM2 / 10000)} HA (OSM) · ${rec.year}</text>
-  </g>`);
-
-  faces.sort((a, b) => a.depth - b.depth);
-  return faces.map((f) => f.el).join('') + labels.join('');
+  return out.join('') + labels.join('');
 }
 
 function dioramaSvg(rec, view) {
-  return `<svg class="diorama" viewBox="0 0 900 600" role="img" aria-label="Modelo 3D del Campus Dr. Víctor Levi Sasso en ${rec.year}: imagen satelital real, edificios y la superficie perdida del año">
-    <g class="diorama__ground" transform="${groundMatrix(view)}">${groundMarkup()}</g>
-    <g class="diorama__solids">${solidsMarkup(rec, view)}</g>
+  return `<svg class="diorama" viewBox="0 0 900 600" role="img" aria-label="Imagen satelital del Campus Dr. Víctor Levi Sasso en ${rec.year}, con la superficie verde perdida ese año">
+    <g class="diorama__ground" transform="${groundMatrix()}">${groundMarkup(rec)}</g>
+    <g class="diorama__solids">${overlayMarkup(rec, view)}</g>
   </svg>`;
 }
 
-function drawDiorama(panel, index) {
+function drawDiorama(panel, index, rebuildGround = false) {
   const wrap = panel.querySelector('[data-diorama]');
   if (!wrap) return;
   const rec = state.years[index - 1];
   const view = state.views.get(index) || Object.assign({}, VIEW_DEFAULT);
   const svg = wrap.querySelector('svg');
 
-  if (!svg) {
+  if (!svg || rebuildGround) {
     wrap.innerHTML = dioramaSvg(rec, view);
     return;
   }
 
   const ground = svg.querySelector('.diorama__ground');
+  if (ground && rebuildGround) ground.innerHTML = groundMarkup(rec);
+
   const solids = svg.querySelector('.diorama__solids');
-  if (ground) ground.setAttribute('transform', groundMatrix(view));
-  if (solids) solids.innerHTML = solidsMarkup(rec, view);
+  if (solids) solids.innerHTML = overlayMarkup(rec, view);
 }
 
 function attachDiorama(panel, index) {
-  const wrap = panel.querySelector('[data-diorama]');
-  if (!wrap) return;
-
-  state.views.set(index, Object.assign({}, VIEW_DEFAULT));
-
-  let drag = null;
-  let raf = 0;
-
-  wrap.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0) return;
-    drag = { x: event.clientX, y: event.clientY };
-    wrap.classList.add('is-drag');
-    wrap.setPointerCapture(event.pointerId);
-    if (event.pointerType !== 'touch') event.preventDefault();
-  });
-
-  wrap.addEventListener('pointermove', (event) => {
-    if (!drag) return;
-    const view = state.views.get(index);
-    view.az = (view.az + (event.clientX - drag.x) * 0.45) % 360;
-    view.tilt = clamp(view.tilt - (event.clientY - drag.y) * 0.26, 20, 78);
-    drag.x = event.clientX;
-    drag.y = event.clientY;
-    if (!raf) {
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        drawDiorama(panel, index);
-      });
-    }
-  });
-
-  const stop = () => {
-    drag = null;
-    wrap.classList.remove('is-drag');
-  };
-
-  wrap.addEventListener('pointerup', stop);
-  wrap.addEventListener('pointercancel', stop);
-
-  wrap.addEventListener('dblclick', () => {
-    const view = state.views.get(index);
-    view.az = VIEW_DEFAULT.az;
-    view.tilt = VIEW_DEFAULT.tilt;
-    drawDiorama(panel, index);
-  });
-}
-
-function tweenView(panel, index, toAz, toTilt, ms = 520) {
-  const view = state.views.get(index);
-  if (!view) return;
-  const az0 = view.az;
-  const tilt0 = view.tilt;
-  const start = performance.now();
-
-  const step = (now) => {
-    const k = Math.min(1, (now - start) / ms);
-    const eased = 1 - Math.pow(1 - k, 3);
-    view.az = az0 + (toAz - az0) * eased;
-    view.tilt = tilt0 + (toTilt - tilt0) * eased;
-    drawDiorama(panel, index);
-    if (k < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+  if (!state.views.has(index)) state.views.set(index, Object.assign({}, VIEW_DEFAULT));
 }
 
 /* ----------------------------------------------------------------- fuentes --- */
@@ -971,9 +812,9 @@ function sourcesMarkup() {
         <div class="hero__body">
           <div>
             <p class="hero__headline">Qué es dato y qué es modelo</p>
-            <p class="hero__note">La geometría del campus, los edificios y la imagen satelital son datos reales con fuente
-            verificable. La serie anual de metros cuadrados perdidos es un modelo ilustrativo: todavía no se midió con
-            imágenes. Esta página lo dice en cada capítulo.</p>
+            <p class="hero__note">La geometría del campus, los edificios y las áreas verdes son datos reales con fuente
+            verificable. La serie anual de metros cuadrados perdidos y el arbolado son un modelo ilustrativo: todavía no
+            se midió con imágenes. Esta página lo dice en cada capítulo.</p>
           </div>
           <div class="hero__figures">
             <div><span>Campus (polígono OSM)</span><strong>${fmt1(state.campus.meta.campusAreaM2 / 10000)} <i>ha</i></strong></div>
@@ -1007,10 +848,13 @@ function sourcesMarkup() {
 
           <article class="source">
             <span class="source__tag">Dato real</span>
-            <h3>Imagen satelital</h3>
-            <p>Teselas z17 descargadas a <code>assets/img/campus/</code> y compuestas en el navegador. Es la misma familia
-            de imágenes de alta resolución que usa Google Earth; su malla 3D no es descargable, por eso el modelo se
-            levanta con huellas reales sobre esta imagen.</p>
+            <h3>Imagen satelital por año</h3>
+            <p>Teselas z17 (256 px, 1,18 m por píxel) del archivo histórico <b>Wayback</b> de Esri, compuestas en el
+            navegador: hay capturas distintas de 2014, 2015, 2016, 2017, 2019 y 2023, y cada año muestra la más reciente
+            publicada hasta entonces. El archivo empieza en 2014, así que 1985–2013 muestran esa primera captura y así
+            se indica en el mapa. Google Earth no permite descargar ni su imagen ni su malla; Esri usa la misma familia
+            de proveedores (Maxar, Earthstar Geographics).</p>
+            <a href="https://livingatlas.arcgis.com/wayback/" target="_blank" rel="noopener">Esri World Imagery Wayback</a>
             <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank" rel="noopener">Esri World Imagery · Esri, Maxar, Earthstar Geographics</a>
           </article>
 

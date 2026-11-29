@@ -1,8 +1,9 @@
 # 🌿 Memoria verde — Campus Central Dr. Víctor Levi Sasso (UTP)
 
-Recorrido horizontal por 40 años (1985–2024). Dentro de cada año, un modelo 3D
-del **campus principal de Tumba Muerto** (Vía Centenario, Ancón) para dimensionar
-la superficie perdida y, más abajo, la leyenda con áreas, arbolado y obra.
+Recorrido horizontal por 40 años (1985–2024). Dentro de cada año, una imagen
+satelital del **campus principal de Tumba Muerto** (Vía Centenario, Ancón) con la
+superficie perdida marcada en parches de 500 m² y, más abajo, la leyenda con
+áreas, arbolado y obra.
 
 ## Ejecutar
 
@@ -17,7 +18,8 @@ Abrir <http://localhost:8000>. No requiere claves de API.
 | Capa | Origen | Estado |
 | --- | --- | --- |
 | Polígono del campus (67,72 ha), 25 huellas de edificios, alturas | OpenStreetMap, way [570814678](https://www.openstreetmap.org/way/570814678) (ODbL) | **real**, extraído 2026-11-29 |
-| Imagen satelital de base (z17, 30 teselas) | Esri World Imagery — Esri, Maxar, Earthstar Geographics | **real** |
+| Imagen satelital de base (z17, 35 teselas) | Esri World Imagery — Esri, Maxar, Earthstar Geographics | **real** |
+| Capturas históricas 2014, 2015, 2016, 2017, 2019, 2023 | Esri World Imagery [Wayback](https://livingatlas.arcgis.com/wayback/) | **real** |
 | Superficie del campus (60 ha asignadas en 1986) | UTP, [Introducción](https://utp.ac.pa/introduccion-la-universidad-tecnologica-de-panama) | **oficial** |
 | Arbolado (57 especies → 72; 3.803 plantones) | El Tecnológico n.º 6 (2010), Ing. Teodoro Núñez | **oficial** |
 | Serie anual de área verde (ha) y NDVI | `data/timeline.json` | **modelo ilustrativo**, no medido |
@@ -28,13 +30,19 @@ La página muestra esta distinción en cada capítulo y en el anexo **Fuentes**
 ## Regenerar la geometría y la imagen
 
 ```bash
-node tools/build-campus.js     # OSM → data/campus.json (metros locales)
-node tools/fetch-imagery.js 17 # Esri → assets/img/campus/ + manifest.json
+node tools/build-campus.js       # OSM → data/campus.json (metros locales)
+node tools/fetch-imagery.js 17   # Esri → assets/img/campus/ + manifest.json
+node tools/fetch-wayback.js      # capturas históricas → assets/img/campus/wayback/<año>/
 ```
 
+`fetch-wayback.js` descarga, para cada año con captura publicada, el mismo
+encuadre que la imagen actual y anota en el manifiesto qué carpeta corresponde a
+cada año. El archivo Wayback de Esri empieza en 2014: los años anteriores muestran
+esa primera captura y el mapa lo dice en pantalla («sin imagen de 1985»).
+
 `build-campus.js` cachea la respuesta cruda de la API de OSM en `.tmp/osm/map.osm`.
-El modelo 3D se dibuja en SVG: el suelo es una transformación afín de la imagen y
-las huellas se extruyen con `height` o `building:levels`.
+El mapa se dibuja en SVG: la imagen se compone con una transformación afín (norte
+arriba) y encima se pintan el perímetro del campus y los parches de pérdida del año.
 
 ## Convertir el modelo en medición
 
@@ -49,19 +57,20 @@ NDVI > 0,30. Exporta un CSV de estadísticas por año y un GeoJSON de máscaras.
 
 ## Sobre Google Earth
 
-Google Earth no permite descargar su malla 3D: es un servicio propietario que solo
-se consume en streaming. Las dos vías legales para incrustarlo son Google Maps
-Platform (Photorealistic 3D Tiles) o Cesium ion, ambas con clave y facturación.
-Este proyecto usa la alternativa sin clave: imagen de Esri + huellas reales de OSM
-extruidas, que da el mismo efecto de volumen sobre el campus real.
+Google Earth no permite descargar ni su imagen ni su malla 3D: es un servicio
+propietario que solo se consume en streaming. Las vías legales para incrustarlo son
+Google Maps Platform (Photorealistic 3D Tiles) o Cesium ion, ambas con clave y
+facturación. Este proyecto usa la alternativa sin clave: Esri World Imagery, que se
+alimenta de la misma familia de proveedores (Maxar, Earthstar Geographics), con
+atribución visible en el mapa.
 
 ## Estructura
 
 - `index.html` — armazón de la página
 - `css/style.css` — sistema visual completo
-- `js/app.js` — recorrido, modelo 3D, leyenda, anexo de fuentes
+- `js/app.js` — recorrido, mapa satelital, leyenda, anexo de fuentes
 - `data/timeline.json` — narrativa y serie anual (modelo)
 - `data/campus.json` — geometría real del campus
-- `assets/img/campus/` — teselas satelitales y manifiesto
-- `tools/` — extracción de OSM y descarga de imagen
+- `assets/img/campus/` — teselas satelitales, capturas Wayback por año y manifiesto
+- `tools/` — extracción de OSM, descarga de imagen actual e histórica
 - `gee/ndvi_export.js`, `convertir.js` — vía para medir de verdad

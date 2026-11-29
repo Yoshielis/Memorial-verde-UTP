@@ -33,12 +33,19 @@ const M_LON = 111320 * Math.cos((lat * Math.PI) / 180);
 // límites del campus en metros locales
 const xs = poly.map((p) => p[0]);
 const ys = poly.map((p) => p[1]);
-const pad = 90;
+// Encuadre 3:2 (el del visor 900×600) para que la imagen llene el lienzo sin
+// recortar el campus: se amplía el margen horizontal hasta esa proporción.
+const padY = 90;
+const spanX0 = Math.max(...xs) - Math.min(...xs);
+const spanY0 = Math.max(...ys) - Math.min(...ys);
+const targetH = spanY0 + padY * 2;
+const targetW = Math.max(spanX0 + padY * 2, targetH * 1.5);
+const padX = (targetW - spanX0) / 2;
 const bounds = {
-  minX: Math.min(...xs) - pad,
-  maxX: Math.max(...xs) + pad,
-  minY: Math.min(...ys) - pad,
-  maxY: Math.max(...ys) + pad
+  minX: Math.min(...xs) - padX,
+  maxX: Math.max(...xs) + padX,
+  minY: Math.min(...ys) - padY,
+  maxY: Math.max(...ys) + padY
 };
 
 const t2ll = (x, y, z) => {
