@@ -33,9 +33,14 @@
     </div>
 
     <div class="bar__progress"><i id="barProgress"></i></div>
+
+    <section id="panel-clima" class="panel-clima">
+      <p>Cargando condiciones…</p>
+    </section>
   </header>
 
   <main id="track" class="track" aria-label="Recorrido por años de la pérdida de área verde"></main>
+    
 
   <nav class="rail" aria-label="Navegación por años">
     <button class="rail__nav" type="button" data-step="-1" aria-label="Año anterior">←</button>
@@ -47,6 +52,6 @@
     <p class="noscript">Esta página necesita JavaScript para dibujar la línea de tiempo y el mapa interactivo.</p>
   </noscript>
 
-  <script src="js/app.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>

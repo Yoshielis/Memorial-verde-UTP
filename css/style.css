@@ -1081,3 +1081,14 @@ body::before {
 @media (max-width: 860px) {
   .sources { grid-template-columns: minmax(0, 1fr); }
 }
+
+.panel-clima {
+  background: #111e11;
+  border-left: 4px solid #2e7d32;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+}
+.panel-clima h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+.panel-clima .error { color: #b3261e; }

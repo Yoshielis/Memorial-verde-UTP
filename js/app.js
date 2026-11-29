@@ -5,6 +5,8 @@
 
 'use strict';
 
+import { cargarClima } from "./clima.js";
+
 /* ------------------------------------------------------------ utilidades --- */
 
 const fmtInt = (v) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(Math.round(v));
@@ -74,6 +76,9 @@ async function init() {
 
   state.campus = campus;
   state.imagery = imagery;
+
+
+
 
   const xs = campus.polygon.map((p) => p[0]);
   const ys = campus.polygon.map((p) => p[1]);
@@ -578,6 +583,9 @@ function activate(index, options = {}) {
   const next = document.querySelector('[data-step="1"]');
   if (prev) prev.disabled = i === 0;
   if (next) next.disabled = i === state.panels.length - 1;
+
+  const panelClima = document.getElementById('panel-clima');
+  if (panelClima && rec) cargarClima(state.campus, panelClima, rec.year);
 
   if (i > 0 && !isSources) ensureDiorama(i);
 
