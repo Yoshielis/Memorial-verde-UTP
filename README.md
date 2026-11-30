@@ -1,9 +1,11 @@
 # 🌿 Memoria verde — Campus Central Dr. Víctor Levi Sasso (UTP)
 
-Recorrido horizontal por 40 años (1985–2024). Dentro de cada año, una imagen
-satelital del **campus principal de Tumba Muerto** (Vía Centenario, Ancón) con la
-superficie perdida marcada en parches de 500 m² y, más abajo, la leyenda con
-áreas, arbolado y obra.
+Recorrido horizontal por 40 años (1985–2024) del campus de Tumba Muerto
+(Vía Centenario, Ancón). Cada año ocupa una página y en ella se dibuja, **a
+escala**, el parche de vegetación que se perdió ese año: el lado del cuadrado es
+la raíz de los metros cuadrados perdidos, de modo que un año de 11.200 m² ocupa
+casi tres veces más que uno de 3.200 m². Una barra de 20 m al pie de la escena
+fija la escala. No se usan imágenes satelitales.
 
 ## Ejecutar
 
@@ -13,14 +15,15 @@ node serve.js
 
 Abrir <http://localhost:8000>. No requiere claves de API.
 
+Navegación: flechas del teclado, rueda del ratón (baja la página y al llegar al
+final avanza de año), la barra inferior o el control «Ir al año» de la portada.
+Cada año tiene su ancla: `#1985` … `#2024`, además de `#portada` y `#fuentes`.
+
 ## Qué es dato real y qué es modelo
 
 | Capa | Origen | Estado |
 | --- | --- | --- |
-| Polígono del campus (67,72 ha), 25 huellas de edificios, alturas | OpenStreetMap, way [570814678](https://www.openstreetmap.org/way/570814678) (ODbL) | **real**, extraído 2026-11-29 |
-| Imagen satelital de base (z17, 35 teselas) | Esri World Imagery — Esri, Maxar, Earthstar Geographics | **real** |
-| Capturas históricas 2014–2017, 2019 y 2023 (1,2 m) | Esri World Imagery [Wayback](https://livingatlas.arcgis.com/wayback/) | **real** |
-| Recortes 1985–2013 (30 m) | [Landsat 5/7 Collection 2 L2](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2) · USGS / Planetary Computer | **real** |
+| Polígono del campus (67,72 ha), 25 huellas de edificios | OpenStreetMap, way [570814678](https://www.openstreetmap.org/way/570814678) (ODbL) | **real**, extraído 2026-11-29 |
 | Superficie del campus (60 ha asignadas en 1986) | UTP, [Introducción](https://utp.ac.pa/introduccion-la-universidad-tecnologica-de-panama) | **oficial** |
 | Arbolado (57 especies → 72; 3.803 plantones) | El Tecnológico n.º 6 (2010), Ing. Teodoro Núñez | **oficial** |
 | Serie anual de área verde (ha) y NDVI | `data/timeline.json` | **modelo ilustrativo**, no medido |
@@ -28,37 +31,19 @@ Abrir <http://localhost:8000>. No requiere claves de API.
 La página muestra esta distinción en cada capítulo y en el anexo **Fuentes**
 (último panel, `#fuentes`).
 
-## Regenerar la geometría y la imagen
+## De dónde sale el tamaño del parche
 
-```bash
-node tools/build-campus.js       # OSM → data/campus.json (metros locales)
-node tools/fetch-imagery.js 17   # Esri → assets/img/campus/ + manifest.json
-node tools/fetch-wayback.js      # capturas históricas → assets/img/campus/wayback/<año>/
-python tools/fetch-landsat.py    # recortes Landsat → assets/img/campus/landsat/
+Para cada año:
+
+```
+perdido = área(año anterior) − área(año)
+lado    = √perdido            (metros)
+dibujo  = lado × 4,4          (unidades del SVG; la barra de 20 m = 88 unidades)
 ```
 
-Los dos scripts de Python necesitan `pillow` y `rasterio` (`pip install --user pillow rasterio`).
-`fetch-landsat.py` elige la escena con más píxeles despejados dentro del propio
-recorte (no el dato global de nubes) y, cuando ningún año tiene una escena
-limpia, arma la mediana de varias escenas del mismo año usando la banda de
-calidad: así se rellenan las franjas sin datos de Landsat 7 y desaparecen las
-nubes. Los años que quedan sin imagen propia (1985, 1989, 1993, 1995, 2011) usan
-la más cercana y el mapa lo indica en pantalla.
-
-`fetch-wayback.js` descarga, para cada año con captura publicada, el mismo
-encuadre que la imagen actual y anota en el manifiesto qué carpeta corresponde a
-cada año. El archivo Wayback de Esri empieza en 2014, así que antes de esa fecha
-la página usa Landsat; entre 2018 y 2024 no hay vuelo nuevo, y esos años muestran
-la captura más cercana de 1,2 m (la fecha real va escrita en el mapa, junto a
-«sin imagen de 2024») en lugar de bajar a los 10 m de Sentinel. Cuando un año no
-tiene imagen propia, el mapa lo dice en pantalla («sin imagen de 1993»).
-
-`fetch-sentinel.py` sigue en el repositorio por si se quiere volver a los mosaicos
-de 10 m, pero la página ya no los carga: la prioridad es la captura de 1,2 m.
-
-`build-campus.js` cachea la respuesta cruda de la API de OSM en `.tmp/osm/map.osm`.
-El mapa se dibuja en SVG: la imagen se compone con una transformación afín (norte
-arriba) y encima se pintan el perímetro del campus y los parches de pérdida del año.
+El parche se dibuja en perspectiva (frente recto, fondo más angosto) para que
+parezca un terreno y no un gráfico. Los árboles, el auto y la persona del borde
+son decorativos y no están a escala; el parche y la barra sí.
 
 ## Convertir el modelo en medición
 
@@ -71,22 +56,18 @@ NDVI > 0,30. Exporta un CSV de estadísticas por año y un GeoJSON de máscaras.
 3. Descargar el CSV y convertirlo: `node convertir.js utp_stats_csv.csv`.
 4. Copiar las cifras medidas a `data/timeline.json` (campo `years`).
 
-## Sobre Google Earth
-
-Google Earth no permite descargar ni su imagen ni su malla 3D: es un servicio
-propietario que solo se consume en streaming. Las vías legales para incrustarlo son
-Google Maps Platform (Photorealistic 3D Tiles) o Cesium ion, ambas con clave y
-facturación. Este proyecto usa la alternativa sin clave: Esri World Imagery, que se
-alimenta de la misma familia de proveedores (Maxar, Earthstar Geographics), con
-atribución visible en el mapa.
+Con cifras medidas la página funciona igual: sólo cambia el tamaño de los
+parches y las equivalencias.
 
 ## Estructura
 
 - `index.html` — armazón de la página
-- `css/style.css` — sistema visual completo
-- `js/app.js` — recorrido, mapa satelital, leyenda, anexo de fuentes
+- `css/style.css` — sistema visual (crema, verde bosque, oliva, mostaza, frambuesa)
+- `js/app.js` — recorrido por años y generación de la escena a escala
 - `data/timeline.json` — narrativa y serie anual (modelo)
 - `data/campus.json` — geometría real del campus
-- `assets/img/campus/` — teselas satelitales, capturas Wayback y Landsat por año, y manifiestos
-- `tools/` — extracción de OSM, descarga de imagen actual e histórica
+- `tools/` — extracción de OSM y descargas de imagen de versiones anteriores
+  (`build-campus.js`, `fetch-imagery.js`, `fetch-wayback.js`, `fetch-landsat.py`);
+  la página ya no carga esas imágenes
+- `assets/img/campus/` — teselas y capturas de esas versiones, sin uso en la página
 - `gee/ndvi_export.js`, `convertir.js` — vía para medir de verdad
